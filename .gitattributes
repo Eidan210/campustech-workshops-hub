@@ -1,0 +1,4 @@
+# gradlew debe quedar con finales de linea LF para Mac/Linux, el .bat con CRLF
+/backend/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
