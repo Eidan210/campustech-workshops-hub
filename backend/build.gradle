@@ -6,7 +6,7 @@ plugins {
 
 group = 'com.campustech'
 version = '0.0.1-SNAPSHOT'
-description = 'CampusTech Hub - Plataforma de Gestion de Talleres y Mentorias Tecnicas'
+description = 'CampusTech Hub - Technical Workshops and Mentoring Management Platform'
 
 java {
     toolchain {
@@ -30,7 +30,7 @@ ext {
 }
 
 dependencies {
-    // API REST, persistencia, validacion y seguridad
+    // REST API, persistence, validation and security
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
@@ -39,21 +39,21 @@ dependencies {
     // Swagger / OpenAPI (/swagger-ui.html)
     implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
 
-    // JWT
+    // JWT authentication
     implementation "io.jsonwebtoken:jjwt-api:${jjwtVersion}"
     runtimeOnly "io.jsonwebtoken:jjwt-impl:${jjwtVersion}"
     runtimeOnly "io.jsonwebtoken:jjwt-jackson:${jjwtVersion}"
 
-    // Base de datos (PostgreSQL; MySQL como alternativa)
+    // Database (PostgreSQL; MySQL as an alternative)
     runtimeOnly 'org.postgresql:postgresql'
     // runtimeOnly 'com.mysql:mysql-connector-j'
 
-    // Utilidades
+    // Utilities
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
-    // Pruebas
+    // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
