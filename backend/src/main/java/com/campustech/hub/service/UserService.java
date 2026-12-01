@@ -1,0 +1,59 @@
+package com.campustech.hub.service;
+
+
+import com.campustech.hub.dto.UserRequest;
+import com.campustech.hub.dto.UserResponse;
+import com.campustech.hub.exception.BusinessRuleException;
+import com.campustech.hub.model.User;
+import com.campustech.hub.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Locale;
+
+@Service
+@Transactional(readOnly = true)
+public class UserService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Transactional
+    public UserResponse create(UserRequest request) {
+        String email = normalizeEmail(request.email());
+
+        if (userRepository.existsByEmail(email)) {
+            throw new BusinessRuleException("Email is already registered");
+        }
+
+        User user = new User(
+                request.name().strip(),
+                email,
+                passwordEncoder.encode(request.password()),
+                request.role()
+        );
+
+        User saved = userRepository.save(user);
+
+        return new UserResponse(
+                saved.getId(),
+                saved.getName(),
+                saved.getEmail(),
+                saved.getRole().name()
+        );
+
+    }
+
+    private String normalizeEmail(String email) {
+
+        return email.strip().toLowerCase(Locale.ROOT);
+
+    }
+}
