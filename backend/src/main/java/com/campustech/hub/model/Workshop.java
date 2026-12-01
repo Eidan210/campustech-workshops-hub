@@ -61,4 +61,11 @@ public class Workshop {
 
         availableSeats -= 1;
     }
+
+    public void releaseSeat(){
+        if(availableSeats >= capacity){
+            throw new WorkshopFullException("The workshop is full, you can't not release a seat");
+        }
+        availableSeats += 1;
+    }
 }
