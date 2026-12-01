@@ -42,12 +42,7 @@ public class UserService {
 
         User saved = userRepository.save(user);
 
-        return new UserResponse(
-                saved.getId(),
-                saved.getName(),
-                saved.getEmail(),
-                saved.getRole().name()
-        );
+        return toResponse(saved);
 
     }
 
@@ -55,5 +50,14 @@ public class UserService {
 
         return email.strip().toLowerCase(Locale.ROOT);
 
+    }
+
+    private UserResponse toResponse(User user) {
+        return new UserResponse(
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getRole().name()
+        );
     }
 }
