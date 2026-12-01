@@ -1,5 +1,6 @@
 package com.campustech.hub.model;
 
+import com.campustech.hub.exception.WorkshopFullException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -41,4 +42,23 @@ public class Workshop {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private WorkshopStatus status;
+
+    public Workshop(String title, String description, String teacher, String topic, LocalDateTime startDateTime, int capacity) {
+        this.title = title;
+        this.description = description;
+        this.teacher = teacher;
+        this.topic = topic;
+        this.startDateTime = startDateTime;
+        this.capacity = capacity;
+        this.availableSeats = capacity;
+        this.status = WorkshopStatus.OPEN;
+    }
+
+    public void reserveSeat(){
+        if(availableSeats <= 0){
+            throw new WorkshopFullException("There are no available seats on this Workshop "+ title + " " +id);
+        }
+
+        availableSeats -= 1;
+    }
 }
