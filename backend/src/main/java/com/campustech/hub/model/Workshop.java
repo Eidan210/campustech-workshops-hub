@@ -1,5 +1,6 @@
 package com.campustech.hub.model;
 
+import com.campustech.hub.exception.BusinessRuleException;
 import com.campustech.hub.exception.WorkshopFullException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -64,7 +65,7 @@ public class Workshop {
 
     public void releaseSeat(){
         if(availableSeats >= capacity){
-            throw new WorkshopFullException("The workshop is full, you can't not release a seat");
+            throw new BusinessRuleException("All seats are released");
         }
         availableSeats += 1;
     }
