@@ -26,47 +26,47 @@ public class Workshop {
     private String description;
 
     @Column(nullable = false)
-    private String teacher;
+    private String mentor;
 
     @Column(nullable = false)
-    private String topic;
+    private String category;
 
     @Column(nullable = false)
-    private LocalDateTime startDateTime;
+    private LocalDateTime startsAt;
 
     @Column(nullable = false)
-    private int capacity;
+    private int maxCapacity;
 
     @Column(nullable = false)
-    private int availableSeats;
+    private int occupiedSeats;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private WorkshopStatus status;
 
-    public Workshop(String title, String description, String teacher, String topic, LocalDateTime startDateTime, int capacity) {
+    public Workshop(String title, String description, String mentor, String category, LocalDateTime startsAt, int maxCapacity) {
         this.title = title;
         this.description = description;
-        this.teacher = teacher;
-        this.topic = topic;
-        this.startDateTime = startDateTime;
-        this.capacity = capacity;
-        this.availableSeats = capacity;
-        this.status = WorkshopStatus.OPEN;
+        this.mentor = mentor;
+        this.category = category;
+        this.startsAt = startsAt;
+        this.maxCapacity = maxCapacity;
+        this.occupiedSeats = 0;
+        this.status = WorkshopStatus.SCHEDULED;
     }
 
     public void reserveSeat(){
-        if(availableSeats <= 0){
+        if(occupiedSeats >= maxCapacity){
             throw new WorkshopFullException("There are no available seats on this Workshop "+ title + " " +id);
         }
 
-        availableSeats -= 1;
+        occupiedSeats += 1;
     }
 
     public void releaseSeat(){
-        if(availableSeats >= capacity){
+        if(occupiedSeats <= 0){
             throw new BusinessRuleException("All seats are released");
         }
-        availableSeats += 1;
+        occupiedSeats -= 1;
     }
 }

@@ -1,7 +1,8 @@
 package com.campustech.hub.model;
 
 public enum WorkshopStatus {
-    OPEN,
-    CLOSED,
+    SCHEDULED,
+    IN_PROGRESS,
+    FINISHED,
     CANCELLED
 }
