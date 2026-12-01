@@ -59,7 +59,7 @@ public class Enrollment {
 
     public void reactivate(LocalDateTime now){
         if(status == EnrollmentStatus.ACTIVE){
-            throw new BusinessRuleException("This enrollment is already Active");
+            throw new BusinessRuleException("This enrollment is already active");
         }
 
         status = EnrollmentStatus.ACTIVE;
