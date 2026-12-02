@@ -111,6 +111,66 @@
       <div id="enrollment-list" class="card-grid"></div>
     </section>
 
+    <!-- ===== GESTIÓN DE TALLERES ===== -->
+    <section id="admin-workshops-section" class="hidden" aria-labelledby="admin-workshops-title">
+      <div class="section-header">
+        <h1 id="admin-workshops-title">Gestión de talleres</h1>
+        <p class="section-subtitle">Crea, edita y revisa los talleres de la plataforma.</p>
+      </div>
+
+      <!-- Formulario para crear o editar un taller -->
+      <div class="panel">
+        <h2 class="panel-title">Datos del taller</h2>
+        <form id="workshop-form" class="form-grid">
+          <input id="workshop-id" type="hidden" name="id">
+          <div class="form-field">
+            <label class="form-label" for="workshop-title">Título</label>
+            <input id="workshop-title" class="form-input" type="text" name="title" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="workshop-mentor">Mentor</label>
+            <input id="workshop-mentor" class="form-input" type="text" name="mentor" required>
+          </div>
+          <div class="form-field form-field-full">
+            <label class="form-label" for="workshop-description">Descripción</label>
+            <textarea id="workshop-description" class="form-input" name="description" rows="4" maxlength="500"></textarea>
+            <p class="form-hint">Máximo 500 caracteres</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="workshop-category">Categoría</label>
+            <input id="workshop-category" class="form-input" type="text" name="category" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="workshop-starts-at">Fecha y hora de inicio</label>
+            <input id="workshop-starts-at" class="form-input" type="datetime-local" name="startsAt" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="workshop-max-capacity">Cupo máximo</label>
+            <input id="workshop-max-capacity" class="form-input" type="number" name="maxCapacity" min="1" required>
+          </div>
+          <div class="form-actions form-field-full">
+            <button id="workshop-submit" class="btn btn-primary" type="submit">Guardar taller</button>
+            <button id="workshop-cancel-edit" class="btn btn-secondary hidden" type="button">Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de talleres con acciones (la dibuja el JS) -->
+      <h2 class="list-title">Talleres registrados</h2>
+      <div id="admin-workshop-list"></div>
+
+      <!-- Ventana modal con los inscritos de un taller -->
+      <div id="attendees-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="attendees-title">
+        <div class="modal">
+          <h2 id="attendees-title">Inscritos al taller</h2>
+          <ul id="attendees-list" class="attendees-list"></ul>
+          <div class="form-actions">
+            <button id="attendees-close" class="btn btn-secondary" type="button">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ===== SCRIPTS ===== -->
