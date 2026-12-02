@@ -69,4 +69,11 @@ public class Workshop {
         }
         occupiedSeats -= 1;
     }
+
+    public void changeStatus(WorkshopStatus newStatus){
+        if(!status.canTransitionTo(newStatus)){
+            throw new BusinessRuleException("Can't change the status from: "+ status+ " "+"to: "+newStatus);
+        }
+        this.status = newStatus;
+    }
 }
