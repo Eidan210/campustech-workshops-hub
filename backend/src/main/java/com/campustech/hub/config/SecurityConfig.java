@@ -1,16 +1,22 @@
 package com.campustech.hub.config;
 
 import com.campustech.hub.security.CustomUserDetailsService;
+import com.campustech.hub.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -71,5 +77,39 @@ public class SecurityConfig {
 
         // Returns the registered CORS configuration source.
         return source;
+    }
+
+    // Configures the security filter chain and access rules.
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                   JwtAuthenticationFilter jwtAuthenticationFilter,
+                                                   AuthenticationProvider authenticationProvider) throws Exception {
+
+        // Enables CORS using the configured settings.
+        http.cors(Customizer.withDefaults());
+
+        // Disables CSRF protection because the API uses Bearer tokens.
+        http.csrf(csrf -> csrf.disable());
+
+        // Configures stateless sessions because authentication uses JWT.
+        http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+
+        // Defines public and protected endpoints.
+        http.authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/login",
+                "/swagger-ui.html",
+                "/swagger-ui/**",
+                "/v3/api-docs/**")
+                .permitAll()
+                .anyRequest() // Requires authentication for all other endpoints.
+                .authenticated());
+
+        // Registers the authentication provider used to verify user credentials.
+        http.authenticationProvider(authenticationProvider);
+
+        // Adds the JWT filter before the username and password authentication filter.
+        http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+        // Builds and returns the security filter chain.
+        return http.build();
     }
 }
