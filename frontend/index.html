@@ -76,7 +76,7 @@
 
       <!-- Filtros de búsqueda -->
       <div class="filters" role="search">
-        <div class="form-field">
+        <div class="form-field filters-field">
           <label class="form-label" for="filter-status">Estado</label>
           <select id="filter-status" class="form-input" name="status">
             <option value="">Todos los estados</option>
@@ -86,7 +86,7 @@
             <option value="CANCELLED">Cancelado</option>
           </select>
         </div>
-        <div class="form-field">
+        <div class="form-field filters-field">
           <label class="form-label" for="filter-category">Categoría</label>
           <input id="filter-category" class="form-input" type="text" name="category" placeholder="Categoría o tecnología">
         </div>
@@ -171,7 +171,54 @@
       </div>
     </section>
 
+    <!-- ===== GESTIÓN DE USUARIOS ===== -->
+    <section id="admin-users-section" class="hidden" aria-labelledby="admin-users-title">
+      <div class="section-header">
+        <h1 id="admin-users-title">Gestión de usuarios</h1>
+        <p class="section-subtitle">Registra participantes y administradores.</p>
+      </div>
+
+      <!-- Formulario para registrar un usuario -->
+      <div class="panel">
+        <h2 class="panel-title">Nuevo usuario</h2>
+        <form id="user-form" class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="user-name">Nombre</label>
+            <input id="user-name" class="form-input" type="text" name="name" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="user-email">Correo electrónico</label>
+            <input id="user-email" class="form-input" type="email" name="email" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="user-password">Contraseña</label>
+            <input id="user-password" class="form-input" type="password" name="password" minlength="12" autocomplete="new-password" aria-describedby="user-password-hint" required>
+            <p id="user-password-hint" class="form-hint">Mínimo 12 caracteres</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="user-role">Rol</label>
+            <select id="user-role" class="form-input" name="role">
+              <option value="USER">Participante</option>
+              <option value="ADMIN">Administrador</option>
+            </select>
+          </div>
+          <div class="form-actions form-field-full">
+            <button class="btn btn-primary" type="submit">Registrar usuario</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de usuarios (la dibuja el JS) -->
+      <h2 class="list-title">Usuarios registrados</h2>
+      <div id="user-list"></div>
+    </section>
+
   </main>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="footer">
+    <p>CampusTech Hub · Talleres y mentorías técnicas</p>
+  </footer>
 
   <!-- ===== SCRIPTS ===== -->
   <script src="js/api.js" defer></script>
