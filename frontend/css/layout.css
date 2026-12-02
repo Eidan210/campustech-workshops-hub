@@ -1,0 +1,122 @@
+/* layout.css
+   Estructura general: zona de alertas, barra de navegación, contenedor principal y rejillas. */
+
+/* === Zona de alertas (fija arriba, centrada) === */
+#alert-container {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 900;
+}
+
+/* === Barra de navegación (pegajosa arriba) === */
+#navbar {
+  position: sticky;
+  top: 0;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  z-index: 100;
+}
+
+/* Fila superior: logo a la izquierda, usuario a la derecha */
+.navbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Logo + nombre de la plataforma */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.navbar-logo {
+  width: 32px;
+  height: 32px;
+}
+
+/* Nombre, rol y botón de cerrar sesión */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+/* === Pestañas de navegación (en móvil hacen scroll horizontal) === */
+.nav-tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: 0 var(--space-4);
+  overflow-x: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.nav-tab {
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.nav-tab:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Pestaña activa: subrayado teal */
+.nav-tab.active {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  border-bottom-color: var(--color-primary);
+}
+
+/* === Contenedor principal === */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+/* Encabezado de cada sección (título + texto corto) */
+.section-header {
+  margin-bottom: var(--space-5);
+}
+
+/* === Rejilla de tarjetas (se adapta sola al ancho) === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+/* === Rejilla de formulario (una columna en móvil) === */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* === Pie de página === */
+.footer {
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
