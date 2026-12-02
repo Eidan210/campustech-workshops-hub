@@ -10,7 +10,9 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "workshops")
+@Table(name = "workshops",
+        indexes = @Index(name = "idx_workshop_status_starts_at",
+                columnList = "status, starts_at"))
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 
@@ -44,6 +46,9 @@ public class Workshop {
     @Column(nullable = false)
     private WorkshopStatus status;
 
+    @Version
+    private Long version;
+
     public Workshop(String title, String description, String mentor, String category, LocalDateTime startsAt, int maxCapacity) {
         this.title = title;
         this.description = description;
@@ -68,7 +73,7 @@ public class Workshop {
 
     public void releaseSeat(){
         if(occupiedSeats <= 0){
-            throw new BusinessRuleException("All seats are released");
+            throw new BusinessRuleException("No occupied seats to release");
         }
         occupiedSeats -= 1;
     }
