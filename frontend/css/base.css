@@ -51,11 +51,6 @@ img {
   display: block;
 }
 
-/* === Ocultar elementos (la usa el JS para mostrar/ocultar secciones) === */
-.hidden {
-  display: none;
-}
-
 /* === Foco visible (anillo teal al navegar con teclado) === */
 :focus-visible {
   outline: 3px solid var(--color-primary);

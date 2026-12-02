@@ -85,6 +85,8 @@
 /* === Badges de estado (fondo claro + texto oscuro del mismo tono) === */
 .badge {
   display: inline-block;
+  /* Dentro de una tarjeta (flex en columna) evita que el badge se estire */
+  align-self: flex-start;
   padding: var(--space-1) var(--space-3);
   border-radius: 999px;
   font-size: 0.8125rem;

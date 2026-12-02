@@ -1,0 +1,11 @@
+/* utilities.css
+   Clases de ayuda que deben ganarle a todo lo demás.
+   Este archivo se importa AL FINAL: en CSS, si dos reglas tienen la misma
+   fuerza (especificidad), gana la que aparece después. */
+
+/* === Ocultar elementos (la usa el JS para mostrar/ocultar secciones) === */
+/* Va aquí y no en base.css para ganarle a clases como .login o .modal-backdrop,
+   que usan display: flex y se cargan después de base.css. */
+.hidden {
+  display: none;
+}
