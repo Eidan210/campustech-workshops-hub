@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- index.html
+     Página única (SPA) de CampusTech Hub. Todas las vistas están aquí;
+     el JS muestra u oculta cada sección con la clase .hidden. -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusTech Hub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== SALTAR AL CONTENIDO ===== -->
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+  <!-- ===== ALERTAS ===== -->
+  <div id="alert-container" aria-live="polite"></div>
+
+  <!-- ===== BARRA DE NAVEGACIÓN ===== -->
+  <header id="navbar" class="hidden">
+    <div class="navbar-top">
+      <div class="navbar-brand">
+        <img class="navbar-logo" src="assets/logo.svg" alt="">
+        <span>CampusTech Hub</span>
+      </div>
+      <div class="navbar-user">
+        <span id="nav-user-name"></span>
+        <span id="nav-user-role" class="badge badge-role"></span>
+        <button id="logout-button" class="btn btn-secondary" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Secciones">
+      <button class="nav-tab" type="button" data-section="catalog-section" data-role="ALL">Catálogo</button>
+      <button class="nav-tab" type="button" data-section="my-enrollments-section" data-role="USER">Mis inscripciones</button>
+      <button class="nav-tab" type="button" data-section="admin-workshops-section" data-role="ADMIN">Gestión de talleres</button>
+      <button class="nav-tab" type="button" data-section="admin-users-section" data-role="ADMIN">Gestión de usuarios</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main">
+
+    <!-- ===== LOGIN ===== -->
+    <section id="login-section" class="login" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="login-aside">
+          <img class="login-logo" src="assets/logo.svg" alt="">
+          <p class="login-brand">CampusTech Hub</p>
+          <p class="login-tagline">Talleres y mentorías técnicas para tu campus.</p>
+        </div>
+        <div class="login-body">
+          <h1 id="login-title">Iniciar sesión</h1>
+          <form id="login-form" class="login-form">
+            <div class="form-field">
+              <label class="form-label" for="login-email">Correo electrónico</label>
+              <input id="login-email" class="form-input" type="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="login-password">Contraseña</label>
+              <input id="login-password" class="form-input" type="password" name="password" autocomplete="current-password" required>
+            </div>
+            <p id="login-error" class="form-error hidden"></p>
+            <button class="btn btn-primary" type="submit">Iniciar sesión</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATÁLOGO ===== -->
+    <section id="catalog-section" class="hidden" aria-labelledby="catalog-title">
+      <div class="section-header">
+        <h1 id="catalog-title">Catálogo de talleres</h1>
+        <p class="section-subtitle">Busca un taller y revisa los cupos disponibles.</p>
+      </div>
+
+      <!-- Filtros de búsqueda -->
+      <div class="filters" role="search">
+        <div class="form-field filters-field">
+          <label class="form-label" for="filter-status">Estado</label>
+          <select id="filter-status" class="form-input" name="status">
+            <option value="">Todos los estados</option>
+            <option value="SCHEDULED">Programado</option>
+            <option value="IN_PROGRESS">En curso</option>
+            <option value="FINISHED">Finalizado</option>
+            <option value="CANCELLED">Cancelado</option>
+          </select>
+        </div>
+        <div class="form-field filters-field">
+          <label class="form-label" for="filter-category">Categoría</label>
+          <input id="filter-category" class="form-input" type="text" name="category" placeholder="Categoría o tecnología">
+        </div>
+        <div class="filters-actions">
+          <button id="filter-apply" class="btn btn-primary" type="button">Filtrar</button>
+          <button id="filter-clear" class="btn btn-secondary" type="button">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- Resultados (los dibuja el JS) -->
+      <div id="workshop-list" class="card-grid"></div>
+    </section>
+
+    <!-- ===== MIS INSCRIPCIONES ===== -->
+    <section id="my-enrollments-section" class="hidden" aria-labelledby="my-enrollments-title">
+      <div class="section-header">
+        <h1 id="my-enrollments-title">Mis inscripciones</h1>
+        <p class="section-subtitle">Talleres en los que estás inscrito.</p>
+      </div>
+
+      <!-- Lista de inscripciones (la dibuja el JS) -->
+      <div id="enrollment-list" class="card-grid"></div>
+    </section>
+
+    <!-- ===== GESTIÓN DE TALLERES ===== -->
+    <section id="admin-workshops-section" class="hidden" aria-labelledby="admin-workshops-title">
+      <div class="section-header">
+        <h1 id="admin-workshops-title">Gestión de talleres</h1>
+        <p class="section-subtitle">Crea, edita y revisa los talleres de la plataforma.</p>
+      </div>
+
+      <!-- Formulario para crear o editar un taller -->
+      <div class="panel">
+        <h2 class="panel-title">Datos del taller</h2>
+        <form id="workshop-form" class="form-grid">
+          <input id="workshop-id" type="hidden" name="id">
+          <div class="form-field">
+            <label class="form-label" for="workshop-title">Título</label>
+            <input id="workshop-title" class="form-input" type="text" name="title" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="workshop-mentor">Mentor</label>
+            <input id="workshop-mentor" class="form-input" type="text" name="mentor" required>
+          </div>
+          <div class="form-field form-field-full">
+            <label class="form-label" for="workshop-description">Descripción</label>
+            <textarea id="workshop-description" class="form-input" name="description" rows="4" maxlength="500"></textarea>
+            <p class="form-hint">Máximo 500 caracteres</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="workshop-category">Categoría</label>
+            <input id="workshop-category" class="form-input" type="text" name="category" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="workshop-starts-at">Fecha y hora de inicio</label>
+            <input id="workshop-starts-at" class="form-input" type="datetime-local" name="startsAt" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="workshop-max-capacity">Cupo máximo</label>
+            <input id="workshop-max-capacity" class="form-input" type="number" name="maxCapacity" min="1" required>
+          </div>
+          <div class="form-actions form-field-full">
+            <button id="workshop-submit" class="btn btn-primary" type="submit">Guardar taller</button>
+            <button id="workshop-cancel-edit" class="btn btn-secondary hidden" type="button">Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de talleres con acciones (la dibuja el JS) -->
+      <h2 class="list-title">Talleres registrados</h2>
+      <div id="admin-workshop-list"></div>
+
+      <!-- Ventana modal con los inscritos de un taller -->
+      <div id="attendees-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="attendees-title">
+        <div class="modal">
+          <h2 id="attendees-title">Inscritos al taller</h2>
+          <ul id="attendees-list" class="attendees-list"></ul>
+          <div class="form-actions">
+            <button id="attendees-close" class="btn btn-secondary" type="button">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GESTIÓN DE USUARIOS ===== -->
+    <section id="admin-users-section" class="hidden" aria-labelledby="admin-users-title">
+      <div class="section-header">
+        <h1 id="admin-users-title">Gestión de usuarios</h1>
+        <p class="section-subtitle">Registra participantes y administradores.</p>
+      </div>
+
+      <!-- Formulario para registrar un usuario -->
+      <div class="panel">
+        <h2 class="panel-title">Nuevo usuario</h2>
+        <form id="user-form" class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="user-name">Nombre</label>
+            <input id="user-name" class="form-input" type="text" name="name" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="user-email">Correo electrónico</label>
+            <input id="user-email" class="form-input" type="email" name="email" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="user-password">Contraseña</label>
+            <input id="user-password" class="form-input" type="password" name="password" minlength="12" autocomplete="new-password" aria-describedby="user-password-hint" required>
+            <p id="user-password-hint" class="form-hint">Mínimo 12 caracteres</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="user-role">Rol</label>
+            <select id="user-role" class="form-input" name="role">
+              <option value="USER">Participante</option>
+              <option value="ADMIN">Administrador</option>
+            </select>
+          </div>
+          <div class="form-actions form-field-full">
+            <button class="btn btn-primary" type="submit">Registrar usuario</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de usuarios (la dibuja el JS) -->
+      <h2 class="list-title">Usuarios registrados</h2>
+      <div id="user-list"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="footer">
+    <p>CampusTech Hub · Talleres y mentorías técnicas</p>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/workshops.js" defer></script>
+  <script src="js/enrollments.js" defer></script>
+  <script src="js/admin-workshops.js" defer></script>
+  <script src="js/admin-users.js" defer></script>
+</body>
+</html>
