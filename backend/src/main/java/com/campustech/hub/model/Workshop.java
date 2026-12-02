@@ -76,4 +76,12 @@ public class Workshop {
         }
         this.status = newStatus;
     }
+
+    public int getAvailableSeats(){
+        return maxCapacity - occupiedSeats;
+    }
+
+    public boolean isOpenForEnrollment(){
+        return status.equals(WorkshopStatus.SCHEDULED) && getAvailableSeats() > 0;
+    }
 }
