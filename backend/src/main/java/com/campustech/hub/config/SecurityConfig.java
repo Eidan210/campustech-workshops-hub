@@ -2,6 +2,8 @@ package com.campustech.hub.config;
 
 import com.campustech.hub.security.CustomUserDetailsService;
 import com.campustech.hub.security.JwtAuthenticationFilter;
+import com.campustech.hub.security.RestAccessDeniedHandler;
+import com.campustech.hub.security.RestAuthenticationEntryPoint;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -83,7 +85,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    JwtAuthenticationFilter jwtAuthenticationFilter,
-                                                   AuthenticationProvider authenticationProvider) throws Exception {
+                                                   AuthenticationProvider authenticationProvider,
+                                                   RestAuthenticationEntryPoint authenticationEntryPoint,
+                                                   RestAccessDeniedHandler accessDeniedHandler) throws Exception {
 
         // Enables CORS using the configured settings.
         http.cors(Customizer.withDefaults());
@@ -108,6 +112,11 @@ public class SecurityConfig {
 
         // Adds the JWT filter before the username and password authentication filter.
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+        // Configures custom responses for authentication and access errors.
+        http.exceptionHandling(exception -> exception
+                .authenticationEntryPoint(authenticationEntryPoint) // Handles requests without valid authentication.
+                .accessDeniedHandler(accessDeniedHandler)); // Handles requests when the user does not have enough permissions.
 
         // Builds and returns the security filter chain.
         return http.build();
