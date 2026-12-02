@@ -1,0 +1,70 @@
+/* responsive.css
+   Ajustes para pantallas medianas (640px) y grandes (1024px). Móvil primero:
+   los estilos normales son para móvil y aquí solo cambiamos lo necesario. */
+
+/* === Tablet (640px o más) === */
+@media (min-width: 640px) {
+  /* Más aire alrededor del contenido */
+  .main {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  /* Formularios en 2 columnas */
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Campos que ocupan las 2 columnas (descripción y botones) */
+  .form-field-full {
+    grid-column: 1 / -1;
+  }
+
+  /* Filtros en una fila, con los botones alineados abajo */
+  .filters {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+/* === Escritorio (1024px o más) === */
+@media (min-width: 1024px) {
+  /* Login en panel dividido: bloque teal a la izquierda, formulario a la derecha */
+  .login-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 880px;
+  }
+
+  .login-aside {
+    justify-content: center;
+    padding: var(--space-6);
+  }
+
+  .login-body {
+    padding: var(--space-6);
+  }
+
+  /* La barra y las pestañas se alinean con el contenido */
+  .navbar-top {
+    padding: var(--space-3) var(--space-6);
+  }
+
+  .nav-tabs {
+    padding: 0 var(--space-6);
+  }
+}
+
+/* === Movimiento reducido: si el usuario lo pide, quitamos transiciones === */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
