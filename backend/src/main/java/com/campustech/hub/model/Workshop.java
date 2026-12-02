@@ -56,8 +56,11 @@ public class Workshop {
     }
 
     public void reserveSeat(){
-        if(occupiedSeats >= maxCapacity){
-            throw new WorkshopFullException("There are no available seats on this Workshop "+ title + " " +id);
+        if(!status.equals(WorkshopStatus.SCHEDULED)){
+            throw new BusinessRuleException("Workshop is not open for enrollment");
+        }
+        if(getAvailableSeats() <= 0){
+            throw new WorkshopFullException("There are no available seats for this workshop");
         }
 
         occupiedSeats += 1;
