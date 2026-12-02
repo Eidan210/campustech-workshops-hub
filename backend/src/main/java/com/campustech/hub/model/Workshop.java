@@ -92,4 +92,19 @@ public class Workshop {
     public boolean isOpenForEnrollment(){
         return status.equals(WorkshopStatus.SCHEDULED) && getAvailableSeats() > 0;
     }
+
+    public void updateDetails(String title, String description, String mentor, String category, LocalDateTime startsAt, int maxCapacity) {
+        if(status != WorkshopStatus.SCHEDULED){
+            throw new BusinessRuleException("The status must be SCHEDULED to be updated");
+        }
+        if(maxCapacity < occupiedSeats){
+            throw new BusinessRuleException("The capacity cannot be less than occupied seats");
+        }
+        this.title = title;
+        this.description = description;
+        this.mentor = mentor;
+        this.category = category;
+        this.startsAt = startsAt;
+        this.maxCapacity = maxCapacity;
+    }
 }
