@@ -62,3 +62,27 @@
   gap: var(--space-4);
   margin-top: var(--space-4);
 }
+
+/* === Encabezado de sección: texto bajo el título === */
+.section-subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+/* === Catálogo: caja de filtros (en móvil, un campo debajo de otro) === */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Botones Filtrar y Limpiar */
+.filters-actions {
+  display: flex;
+  gap: var(--space-2);
+}

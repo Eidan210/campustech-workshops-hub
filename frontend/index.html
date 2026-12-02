@@ -67,6 +67,50 @@
       </div>
     </section>
 
+    <!-- ===== CATÁLOGO ===== -->
+    <section id="catalog-section" class="hidden" aria-labelledby="catalog-title">
+      <div class="section-header">
+        <h1 id="catalog-title">Catálogo de talleres</h1>
+        <p class="section-subtitle">Busca un taller y revisa los cupos disponibles.</p>
+      </div>
+
+      <!-- Filtros de búsqueda -->
+      <div class="filters" role="search">
+        <div class="form-field">
+          <label class="form-label" for="filter-status">Estado</label>
+          <select id="filter-status" class="form-input" name="status">
+            <option value="">Todos los estados</option>
+            <option value="SCHEDULED">Programado</option>
+            <option value="IN_PROGRESS">En curso</option>
+            <option value="FINISHED">Finalizado</option>
+            <option value="CANCELLED">Cancelado</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="filter-category">Categoría</label>
+          <input id="filter-category" class="form-input" type="text" name="category" placeholder="Categoría o tecnología">
+        </div>
+        <div class="filters-actions">
+          <button id="filter-apply" class="btn btn-primary" type="button">Filtrar</button>
+          <button id="filter-clear" class="btn btn-secondary" type="button">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- Resultados (los dibuja el JS) -->
+      <div id="workshop-list" class="card-grid"></div>
+    </section>
+
+    <!-- ===== MIS INSCRIPCIONES ===== -->
+    <section id="my-enrollments-section" class="hidden" aria-labelledby="my-enrollments-title">
+      <div class="section-header">
+        <h1 id="my-enrollments-title">Mis inscripciones</h1>
+        <p class="section-subtitle">Talleres en los que estás inscrito.</p>
+      </div>
+
+      <!-- Lista de inscripciones (la dibuja el JS) -->
+      <div id="enrollment-list" class="card-grid"></div>
+    </section>
+
   </main>
 
   <!-- ===== SCRIPTS ===== -->
