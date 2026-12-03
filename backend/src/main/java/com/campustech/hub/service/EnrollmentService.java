@@ -1,6 +1,7 @@
 package com.campustech.hub.service;
 
 
+import com.campustech.hub.dto.AttendeeResponse;
 import com.campustech.hub.dto.EnrollmentResponse;
 import com.campustech.hub.exception.BusinessRuleException;
 import com.campustech.hub.exception.DuplicateEnrollmentException;
@@ -80,6 +81,18 @@ public class EnrollmentService {
 
         return myEnrollments.stream()
                 .map(EnrollmentResponse::from)
+                .toList();
+    }
+
+    public List<AttendeeResponse> attendees(Long workshopId){
+        if (!workshopRepository.existsById(workshopId)){
+            throw new ResourceNotFoundException("Workshop not found with Id "+workshopId);
+        }
+
+        List<Enrollment> attendees = enrollmentRepository.findAttendeesByWorkshopId(workshopId, EnrollmentStatus.ACTIVE);
+
+        return attendees.stream()
+                .map(AttendeeResponse::from)
                 .toList();
     }
 }
