@@ -4,10 +4,13 @@ import com.campustech.hub.dto.WorkshopRequest;
 import com.campustech.hub.dto.WorkshopResponse;
 import com.campustech.hub.exception.ResourceNotFoundException;
 import com.campustech.hub.model.Workshop;
+import com.campustech.hub.model.WorkshopStatus;
 import com.campustech.hub.repository.WorkshopRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 
 @Service
@@ -29,5 +32,22 @@ public class WorkshopService {
         return WorkshopResponse.from(workshop);
     }
 
+    public List<WorkshopResponse> findAll(WorkshopStatus status, String category){
+        List<Workshop> workshops;
+        boolean hasCategory = category != null && !category.isBlank();
 
+        if (status != null && hasCategory){
+            workshops = workshopRepository.findByStatusAndCategoryIgnoreCaseOrderByStartsAtAsc(status,category);
+        } else if (status != null) {
+            workshops = workshopRepository.findByStatusOrderByStartsAtAsc(status);
+        } else if (hasCategory) {
+            workshops = workshopRepository.findByCategoryIgnoreCaseOrderByStartsAtAsc(category);
+        }else {
+            workshops = workshopRepository.findAllByOrderByStartsAtAsc();
+        }
+
+        return workshops.stream()
+                .map(WorkshopResponse::from)
+                .toList();
+    }
 }
