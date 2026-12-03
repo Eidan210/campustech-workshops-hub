@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -69,5 +70,16 @@ public class EnrollmentService {
         workshop.releaseSeat();
 
         return EnrollmentResponse.from(enrollment);
+    }
+
+    public List<EnrollmentResponse> myEnrollments(String email){
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(()-> new ResourceNotFoundException("User not found with email "+email));
+
+        List<Enrollment> myEnrollments = enrollmentRepository.findHistoryByUserId(user.getId());
+
+        return myEnrollments.stream()
+                .map(EnrollmentResponse::from)
+                .toList();
     }
 }
