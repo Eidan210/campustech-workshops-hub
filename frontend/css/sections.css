@@ -1,0 +1,130 @@
+/* sections.css
+   Estilos propios de cada vista: login, catálogo, panel de administración y usuarios. */
+
+/* === Badge del rol en la barra de navegación === */
+.badge-role {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+/* === Login: centra la tarjeta en la pantalla === */
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+/* Tarjeta del login (en móvil: bloque teal arriba y formulario abajo) */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Bloque teal con logo, nombre y lema */
+.login-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-align: center;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.login-logo {
+  width: 56px;
+  height: 56px;
+}
+
+.login-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.login-tagline {
+  color: var(--color-primary-light);
+}
+
+/* Zona del formulario */
+.login-body {
+  padding: var(--space-5);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* === Encabezado de sección: texto bajo el título === */
+.section-subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+/* === Catálogo: caja de filtros (en móvil, un campo debajo de otro) === */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Botones Filtrar y Limpiar */
+.filters-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* === Panel de administración: caja blanca para los formularios === */
+.panel {
+  margin-bottom: var(--space-6);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.panel-title {
+  margin-bottom: var(--space-4);
+}
+
+/* Título encima de las listas de talleres o usuarios */
+.list-title {
+  margin-bottom: var(--space-4);
+}
+
+/* Botones al final de un formulario o del modal */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* === Modal de inscritos: lista con una línea por persona === */
+.attendees-list {
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attendees-list li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Cada campo de filtro crece para llenar la fila (desde 640px) */
+.filters-field {
+  flex: 1;
+}
