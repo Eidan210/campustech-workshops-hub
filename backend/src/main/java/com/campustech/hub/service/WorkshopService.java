@@ -50,4 +50,23 @@ public class WorkshopService {
                 .map(WorkshopResponse::from)
                 .toList();
     }
+
+    private Workshop findForUpdateOrThrow(Long id) {
+        return workshopRepository.findByIdForUpdate(id)
+                .orElseThrow(()->new ResourceNotFoundException("Workshop not found with id "+id));
+    }
+
+    @Transactional
+    public WorkshopResponse update(Long id, WorkshopRequest request){
+        Workshop workshop = findForUpdateOrThrow(id);
+        workshop.updateDetails(
+                request.title(),
+                request.description(),
+                request.mentor(),
+                request.category(),
+                request.startsAt(),
+                request.maxCapacity()
+        );
+        return WorkshopResponse.from(workshop);
+    }
 }
