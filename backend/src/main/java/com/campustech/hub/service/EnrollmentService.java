@@ -2,12 +2,10 @@ package com.campustech.hub.service;
 
 
 import com.campustech.hub.dto.EnrollmentResponse;
+import com.campustech.hub.exception.BusinessRuleException;
 import com.campustech.hub.exception.DuplicateEnrollmentException;
 import com.campustech.hub.exception.ResourceNotFoundException;
-import com.campustech.hub.model.Enrollment;
-import com.campustech.hub.model.EnrollmentStatus;
-import com.campustech.hub.model.User;
-import com.campustech.hub.model.Workshop;
+import com.campustech.hub.model.*;
 import com.campustech.hub.repository.EnrollmentRepository;
 import com.campustech.hub.repository.UserRepository;
 import com.campustech.hub.repository.WorkshopRepository;
@@ -54,4 +52,22 @@ public class EnrollmentService {
         return EnrollmentResponse.from(enrollment);
     }
 
+    @Transactional
+    public EnrollmentResponse cancel(Long workshopId, String email){
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(()-> new ResourceNotFoundException("User not found with email "+email));
+        Workshop workshop = workshopRepository.findByIdForUpdate(workshopId)
+                .orElseThrow(()-> new ResourceNotFoundException("Workshop not found with id "+workshopId));
+        Enrollment enrollment = enrollmentRepository.findByUserIdAndWorkshopId(user.getId(),workshopId)
+                .orElseThrow(()-> new ResourceNotFoundException("You are not enrolled in this workshop"));
+
+        if(workshop.getStatus() != WorkshopStatus.SCHEDULED){
+            throw new BusinessRuleException("You can only cancel before the workshop starts");
+        }
+        enrollment.cancel(LocalDateTime.now(clock));
+
+        workshop.releaseSeat();
+
+        return EnrollmentResponse.from(enrollment);
+    }
 }
