@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Modelo entidad-relación</title>
+  <desc id="d">Un usuario tiene muchas inscripciones y un taller tiene muchas inscripciones. Cada pareja usuario y taller es única.</desc>
+  <rect width="1000" height="440" rx="16" fill="#ffffff" stroke="#d9e2ec"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#1f2933">
+
+    <!-- users -->
+    <rect x="30" y="50" width="250" height="260" rx="10" fill="#f4f7f7" stroke="#0f766e" stroke-width="2"/>
+    <path d="M30 60 a10 10 0 0 1 10 -10 h230 a10 10 0 0 1 10 10 V90 H30Z" fill="#0f766e"/>
+    <text x="155" y="77" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">users</text>
+    <g font-size="14">
+      <text x="46" y="118"><tspan font-weight="700" fill="#b45309">PK</tspan>  id</text><text x="264" y="118" text-anchor="end" fill="#52606d" font-size="12">bigint</text>
+      <text x="46" y="150">name</text><text x="264" y="150" text-anchor="end" fill="#52606d" font-size="12">varchar(100)</text>
+      <text x="46" y="182"><tspan font-weight="700" fill="#1e40af">UQ</tspan>  email</text><text x="264" y="182" text-anchor="end" fill="#52606d" font-size="12">varchar(254)</text>
+      <text x="46" y="214">password_hash</text><text x="264" y="214" text-anchor="end" fill="#52606d" font-size="12">varchar(254)</text>
+      <text x="46" y="246">role</text><text x="264" y="246" text-anchor="end" fill="#52606d" font-size="12">ADMIN | USER</text>
+    </g>
+    <text x="155" y="290" text-anchor="middle" font-size="12" fill="#52606d">La contraseña se guarda con BCrypt</text>
+
+    <!-- workshops -->
+    <rect x="720" y="30" width="250" height="330" rx="10" fill="#f4f7f7" stroke="#0f766e" stroke-width="2"/>
+    <path d="M720 40 a10 10 0 0 1 10 -10 h230 a10 10 0 0 1 10 10 V70 H720Z" fill="#0f766e"/>
+    <text x="845" y="57" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">workshops</text>
+    <g font-size="14">
+      <text x="736" y="98"><tspan font-weight="700" fill="#b45309">PK</tspan>  id</text><text x="954" y="98" text-anchor="end" fill="#52606d" font-size="12">bigint</text>
+      <text x="736" y="128">title</text><text x="954" y="128" text-anchor="end" fill="#52606d" font-size="12">varchar</text>
+      <text x="736" y="158">description</text><text x="954" y="158" text-anchor="end" fill="#52606d" font-size="12">varchar(500)</text>
+      <text x="736" y="188">mentor</text><text x="954" y="188" text-anchor="end" fill="#52606d" font-size="12">varchar</text>
+      <text x="736" y="218">category</text><text x="954" y="218" text-anchor="end" fill="#52606d" font-size="12">varchar</text>
+      <text x="736" y="248">starts_at</text><text x="954" y="248" text-anchor="end" fill="#52606d" font-size="12">timestamp</text>
+      <text x="736" y="278">max_capacity</text><text x="954" y="278" text-anchor="end" fill="#52606d" font-size="12">int</text>
+      <text x="736" y="308">occupied_seats</text><text x="954" y="308" text-anchor="end" fill="#52606d" font-size="12">int</text>
+      <text x="736" y="338">status</text><text x="954" y="338" text-anchor="end" fill="#52606d" font-size="12">enum</text>
+    </g>
+
+    <!-- enrollments -->
+    <rect x="375" y="110" width="250" height="260" rx="10" fill="#f4f7f7" stroke="#0f766e" stroke-width="2"/>
+    <path d="M375 120 a10 10 0 0 1 10 -10 h230 a10 10 0 0 1 10 10 V150 H375Z" fill="#115e59"/>
+    <text x="500" y="137" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">enrollments</text>
+    <g font-size="14">
+      <text x="391" y="178"><tspan font-weight="700" fill="#b45309">PK</tspan>  id</text><text x="609" y="178" text-anchor="end" fill="#52606d" font-size="12">bigint</text>
+      <text x="391" y="208"><tspan font-weight="700" fill="#1e40af">FK</tspan>  user_id</text><text x="609" y="208" text-anchor="end" fill="#52606d" font-size="12">→ users.id</text>
+      <text x="391" y="238"><tspan font-weight="700" fill="#1e40af">FK</tspan>  workshop_id</text><text x="609" y="238" text-anchor="end" fill="#52606d" font-size="12">→ workshops.id</text>
+      <text x="391" y="268">status</text><text x="609" y="268" text-anchor="end" fill="#52606d" font-size="12">ACTIVE | CANCELLED</text>
+      <text x="391" y="298">enrolled_at</text><text x="609" y="298" text-anchor="end" fill="#52606d" font-size="12">timestamp</text>
+      <text x="391" y="328">cancelled_at</text><text x="609" y="328" text-anchor="end" fill="#52606d" font-size="12">timestamp, nulo</text>
+    </g>
+
+    <!-- Relaciones -->
+    <g fill="none" stroke="#0f766e" stroke-width="2.500">
+      <path d="M280 208 H375"/>
+      <path d="M625 238 H720"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#115e59" text-anchor="middle">
+      <text x="292" y="198">1</text><text x="362" y="198">N</text>
+      <text x="637" y="228">N</text><text x="708" y="228">1</text>
+    </g>
+    <text x="327" y="228" text-anchor="middle" font-size="12" fill="#52606d">se inscribe</text>
+    <text x="672" y="258" text-anchor="middle" font-size="12" fill="#52606d">recibe</text>
+
+    <!-- Nota de unicidad -->
+    <rect x="30" y="360" width="940" height="56" rx="10" fill="#ccfbf1"/>
+    <text x="500" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#115e59">Restricción única (user_id, workshop_id): un usuario solo puede tener una inscripción por taller.</text>
+    <text x="500" y="404" text-anchor="middle" font-size="13" fill="#115e59">Al cancelar, la inscripción pasa a CANCELLED (no se borra); al volver a inscribirse se reactiva.</text>
+  </g>
+</svg>
