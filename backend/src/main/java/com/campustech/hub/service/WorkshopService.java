@@ -69,4 +69,11 @@ public class WorkshopService {
         );
         return WorkshopResponse.from(workshop);
     }
+
+    @Transactional
+    public WorkshopResponse changeStatus(Long id, WorkshopStatus status){
+        Workshop workshop = findForUpdateOrThrow(id);
+        workshop.changeStatus(status);
+        return WorkshopResponse.from(workshop);
+    }
 }
