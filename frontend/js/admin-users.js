@@ -47,7 +47,7 @@ userForm.addEventListener("submit", async (event) => {
         userForm.reset();
         loadUsers();
     } catch (error) {
-        alert(error.message);
+        showError(error);
     }
 });
 
@@ -57,6 +57,6 @@ usersTab.addEventListener("click", async () => {
     try {
         await loadUsers();
     } catch (error) {
-        alert(error.message);
+        showError(error);
     }
 });
