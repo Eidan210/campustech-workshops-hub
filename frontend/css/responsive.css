@@ -92,4 +92,8 @@
   .login-network circle {
     animation: none;
   }
+
+  .modal-backdrop {
+    animation: none;
+  }
 }

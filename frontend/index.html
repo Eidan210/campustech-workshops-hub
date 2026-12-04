@@ -150,10 +150,15 @@
 
       <!-- Ventana modal con el detalle de un taller -->
       <div id="workshop-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Detalle del taller">
-        <div class="modal">
-          <div id="workshop-detail-body" class="detail-body"></div>
-          <div class="form-actions">
-            <button id="workshop-detail-close" class="btn btn-secondary" type="button">Cerrar</button>
+        <div class="modal modal-detail">
+          <div class="modal-banner" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" focusable="false"><path d="M20 100 60 20l40 80Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path><circle cx="60" cy="68" r="14" stroke="currentColor" stroke-width="4"></circle></svg>
+          </div>
+          <div class="modal-content">
+            <div id="workshop-detail-body" class="detail-body"></div>
+            <div class="form-actions form-actions-end">
+              <button id="workshop-detail-close" class="btn btn-secondary" type="button">Cerrar</button>
+            </div>
           </div>
         </div>
       </div>

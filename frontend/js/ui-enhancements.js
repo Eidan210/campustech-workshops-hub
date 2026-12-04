@@ -31,3 +31,25 @@
     tabs.forEach(tab => observer.observe(tab, { attributes: true, attributeFilter: ["class"] }));
     sync();
 })();
+
+// Cerrar los modales con Escape o con clic en el fondo, usando su propio botón "Cerrar"
+(function () {
+    const closeButtons = {
+        "workshop-detail-modal": "workshop-detail-close",
+        "attendees-modal": "attendees-close"
+    };
+
+    Object.entries(closeButtons).forEach(([modalId, buttonId]) => {
+        const modal = document.getElementById(modalId);
+        const button = document.getElementById(buttonId);
+        if (!modal || !button) return;
+
+        modal.addEventListener("click", event => {
+            if (event.target === modal) button.click();
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !modal.classList.contains("hidden")) button.click();
+        });
+    });
+})();

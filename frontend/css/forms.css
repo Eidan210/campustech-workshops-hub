@@ -170,20 +170,53 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background-color: rgba(15, 23, 42, 0.6);
+  background-color: rgba(7, 59, 58, 0.6);
   z-index: 800;
+  animation: surface-enter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes surface-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Caja blanca centrada */
 .modal {
   width: 100%;
   max-width: 480px;
-  max-height: 80vh;
+  max-height: 90vh;
   overflow-y: auto;
   padding: var(--space-5);
   background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Modal de detalle: más ancho y con franja de color arriba, sin relleno propio */
+.modal-detail {
+  max-width: 640px;
+  padding: 0;
+}
+
+.modal-banner {
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  background: var(--gradient-hero);
+}
+
+.modal-banner svg {
+  position: absolute;
+  right: var(--space-4);
+  bottom: -24px;
+  width: 140px;
+  height: 140px;
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.modal-content {
+  padding: var(--space-5);
 }
 
 /* === Estado vacío y estado de carga === */

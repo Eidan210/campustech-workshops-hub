@@ -245,6 +245,11 @@ body:has(#login-section:not(.hidden)) > .footer {
   gap: var(--space-2);
 }
 
+/* Botones alineados a la derecha (modales) */
+.form-actions-end {
+  justify-content: flex-end;
+}
+
 /* === Modal de inscritos: lista con una línea por persona === */
 .attendees-list {
   margin: var(--space-4) 0;
@@ -262,7 +267,39 @@ body:has(#login-section:not(.hidden)) > .footer {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.detail-body h2 {
+  font-size: clamp(1.375rem, 3.5vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+
+.detail-body > p:not(.card-meta) {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Mentor, categoría, inicio e inscripciones: filas con fondo suave */
+.detail-body > .card-meta {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: #f1f4f3;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* Cupos: bloque propio con fondo suave */
+.detail-body > div {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: #f1f4f3;
+}
+
+.detail-body > div .card-meta {
+  margin-top: var(--space-2);
+  font-weight: 500;
+  color: var(--color-text);
 }
 
 /* Cada campo de filtro crece para llenar la fila (desde 640px) */
