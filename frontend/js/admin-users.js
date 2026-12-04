@@ -7,7 +7,7 @@ async function loadUsers() {
     table.className = "table";
 
     const header = document.createElement("tr");
-    ["Nombre", "Correo", "Rol"].forEach(title => {
+    ["Nombre", "Correo", "Rol", "Acciones"].forEach(title => {
         const th = document.createElement("th");
         th.textContent = title;
         header.append(th);
@@ -29,6 +29,13 @@ async function loadUsers() {
         roleCell.append(roleBadge);
         row.append(roleCell);
 
+        const actionsCell = document.createElement("td");
+        const editButton = el("button", "btn btn-secondary", "Editar");
+        editButton.type = "button";
+        editButton.addEventListener("click", () => editUser(user));
+        actionsCell.append(editButton);
+        row.append(actionsCell);
+
         table.append(row);
     });
 
@@ -46,6 +53,19 @@ function resetUserForm() {
     userPassword.required = true;
     document.getElementById("user-submit").textContent = "Registrar usuario";
     userCancel.classList.add("hidden");
+}
+
+// Loads the user into the form; the submit handler sends a PUT because user-id is set
+function editUser(user) {
+    userIdInput.value = user.id;
+    document.getElementById("user-name").value = user.name;
+    document.getElementById("user-email").value = user.email;
+    document.getElementById("user-role").value = user.role;
+    userPassword.value = "";
+    userPassword.required = false;
+    document.getElementById("user-submit").textContent = "Guardar cambios";
+    userCancel.classList.remove("hidden");
+    userForm.scrollIntoView({ behavior: "smooth" });
 }
 
 userCancel.addEventListener("click", resetUserForm);
