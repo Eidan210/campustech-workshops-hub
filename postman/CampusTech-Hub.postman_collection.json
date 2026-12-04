@@ -1,0 +1,680 @@
+{
+  "info": {
+    "_postman_id": "12014e7a-5bda-4d77-9c66-126e15b6b028",
+    "name": "CampusTech Hub API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60720692",
+    "_collection_link": "https://go.postman.co/collection/60720692-12014e7a-5bda-4d77-9c66-126e15b6b028?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login ADMIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that the login request returns HTTP 200.",
+                  "pm.test(\"Login returns HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Removes any previous administrator token.",
+                  "pm.collectionVariables.unset(\"adminToken\");",
+                  "",
+                  "// Checks if the login was successful.",
+                  "if (pm.response.code === 200) {",
+                  "",
+                  "    // Reads the JSON response from the backend.",
+                  "    const data = pm.response.json();",
+                  "",
+                  "    // Checks that the response contains a valid token field.",
+                  "    pm.test(\"JWT token is present\", function () {",
+                  "        pm.expect(data.token).to.be.a(\"string\").and.not.be.empty;",
+                  "    });",
+                  "",
+                  "    // Checks that the authenticated user is an ADMIN.",
+                  "    pm.test(\"User has ADMIN role\", function () {",
+                  "        pm.expect(data.role).to.eql(\"ADMIN\");",
+                  "    });",
+                  "",
+                  "    // Saves the administrator token for future requests.",
+                  "    if (typeof data.token === \"string\" && data.token && data.role === \"ADMIN\") {",
+                  "        pm.collectionVariables.set(\"adminToken\", data.token);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"admin@campustech.com\",\r\n    \"password\": \"{{adminPassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login USER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that the login request returns HTTP 200.",
+                  "pm.test(\"Login returns HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Removes any previous user token.",
+                  "pm.collectionVariables.unset(\"userToken\");",
+                  "",
+                  "// Checks if the login was successful.",
+                  "if (pm.response.code === 200) {",
+                  "",
+                  "    // Reads the JSON response from the backend.",
+                  "    const data = pm.response.json();",
+                  "",
+                  "    // Checks that the response contains a valid token field.",
+                  "    pm.test(\"JWT token is present\", function () {",
+                  "        pm.expect(data.token).to.be.a(\"string\").and.not.be.empty;",
+                  "    });",
+                  "",
+                  "    // Checks that the authenticated user has the USER role.",
+                  "    pm.test(\"User has USER role\", function () {",
+                  "        pm.expect(data.role).to.eql(\"USER\");",
+                  "    });",
+                  "",
+                  "    // Saves the user token for future requests.",
+                  "    if (typeof data.token === \"string\" && data.token && data.role === \"USER\") {",
+                  "        pm.collectionVariables.set(\"userToken\", data.token);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"user@gmail.com\",\r\n    \"password\": \"{{userPassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that invalid credentials return HTTP 401.",
+                  "pm.test(\"Invalid credentials return HTTP 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "// Reads the error response from the backend.",
+                  "const data = pm.response.json();",
+                  "",
+                  "// Checks the authentication error message.",
+                  "pm.test(\"Correct authentication error message\", function () {",
+                  "    pm.expect(data.message).to.eql(\"Correo o contraseña incorrectos\");",
+                  "});",
+                  "",
+                  "// Verifies that no JWT token is returned.",
+                  "pm.test(\"No JWT token returned\", function () {",
+                  "    pm.expect(data).to.not.have.property(\"token\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"admin@campustech.com\",\r\n    \"password\": \"incorrectPassword\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that the request returns HTTP 200.",
+                  "pm.test(\"List users returns HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Reads the JSON response from the backend.",
+                  "const data = pm.response.json();",
+                  "",
+                  "// Checks that the response is an array.",
+                  "pm.test(\"Response is an array of users\", function () {",
+                  "    pm.expect(data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// Checks that the response contains registered users.",
+                  "pm.test(\"Users list is not empty\", function () {",
+                  "    pm.expect(data).to.be.an(\"array\").and.not.be.empty;",
+                  "});",
+                  "",
+                  "// Checks that password hashes are not exposed.",
+                  "pm.test(\"User passwords are not exposed\", function () {",
+                  "    data.forEach(function (user) {",
+                  "        pm.expect(user).to.not.have.property(\"password\");",
+                  "        pm.expect(user).to.not.have.property(\"passwordHash\");",
+                  "        pm.expect(user).to.not.have.property(\"password_hash\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that the user was created successfully.",
+                  "pm.test(\"Create user returns HTTP 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// Reads the JSON response from the backend.",
+                  "const data = pm.response.json();",
+                  "",
+                  "// Checks that the created user has an ID.",
+                  "pm.test(\"Created user has an ID\", function () {",
+                  "    pm.expect(data.id).to.be.a(\"number\").and.to.be.above(0);",
+                  "});",
+                  "",
+                  "// Checks that the user's name is correct.",
+                  "pm.test(\"User name is correct\", function () {",
+                  "    pm.expect(data.name).to.eql(\"Postman Test User\");",
+                  "});",
+                  "",
+                  "// Checks that the assigned role is USER.",
+                  "pm.test(\"Created user has USER role\", function () {",
+                  "    pm.expect(data.role).to.eql(\"USER\");",
+                  "});",
+                  "",
+                  "// Checks that password information is not exposed.",
+                  "pm.test(\"Password is not exposed\", function () {",
+                  "    pm.expect(data).to.not.have.property(\"password\");",
+                  "    pm.expect(data).to.not.have.property(\"passwordHash\");",
+                  "    pm.expect(data).to.not.have.property(\"password_hash\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Postman Test User\",\r\n    \"email\": \"postman{{$timestamp}}@example.com\",\r\n    \"password\": \"PostmanTest123!\",\r\n    \"role\": \"USER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Security Rules",
+      "item": [
+        {
+          "name": "Without authentication",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that unauthenticated requests return HTTP 401.",
+                  "pm.test(\"Without authentication returns HTTP 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "// Reads the error response from the backend.",
+                  "const data = pm.response.json();",
+                  "",
+                  "// Checks the authentication error message.",
+                  "pm.test(\"Correct unauthorized error message\", function () {",
+                  "    pm.expect(data.message).to.eql(",
+                  "        \"Debes iniciar sesión o tu sesión ha expirado\"",
+                  "    );",
+                  "});",
+                  "",
+                  "// Checks that the protected endpoint is correct.",
+                  "pm.test(\"Correct protected endpoint\", function () {",
+                  "    pm.expect(data.path).to.eql(\"/api/users\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid JWT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that an invalid JWT returns HTTP 401.",
+                  "pm.test(\"Invalid JWT returns HTTP 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "// Reads the error response from the backend.",
+                  "const data = pm.response.json();",
+                  "",
+                  "// Checks the unauthorized error message.",
+                  "pm.test(\"Correct unauthorized error message\", function () {",
+                  "    pm.expect(data.message).to.eql(",
+                  "        \"Debes iniciar sesión o tu sesión ha expirado\"",
+                  "    );",
+                  "});",
+                  "",
+                  "// Checks that the protected endpoint is correct.",
+                  "pm.test(\"Correct protected endpoint\", function () {",
+                  "    pm.expect(data.path).to.eql(\"/api/users\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "invalid-token-test",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "USER listing users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that users cannot list registered users.",
+                  "pm.test(\"USER listing users returns HTTP 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "// Reads the error response from the backend.",
+                  "const data = pm.response.json();",
+                  "",
+                  "// Checks the access denied error message.",
+                  "pm.test(\"Correct forbidden error message\", function () {",
+                  "    pm.expect(data.message).to.eql(",
+                  "        \"No tienes permisos para realizar esta acción\"",
+                  "    );",
+                  "});",
+                  "",
+                  "// Checks that the protected endpoint is correct.",
+                  "pm.test(\"Correct protected endpoint\", function () {",
+                  "    pm.expect(data.path).to.eql(\"/api/users\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "USER creating workshop",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Creates a future date for the workshop.",
+                  "const tomorrow = new Date();",
+                  "tomorrow.setDate(tomorrow.getDate() + 1);",
+                  "",
+                  "// Saves the workshop date for the current request.",
+                  "pm.variables.set(",
+                  "    \"workshopDate\",",
+                  "    tomorrow.toISOString().slice(0, 19)",
+                  ");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that users cannot create workshops.",
+                  "pm.test(\"USER creating workshop returns HTTP 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "// Reads the error response from the backend.",
+                  "const data = pm.response.json();",
+                  "",
+                  "// Checks the access denied error message.",
+                  "pm.test(\"Correct forbidden error message\", function () {",
+                  "    pm.expect(data.message).to.eql(",
+                  "        \"No tienes permisos para realizar esta acción\"",
+                  "    );",
+                  "});",
+                  "",
+                  "// Checks that the protected endpoint is correct.",
+                  "pm.test(\"Correct protected endpoint\", function () {",
+                  "    pm.expect(data.path).to.eql(\"/api/workshops\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Spring Boot Workshop\",\r\n    \"description\": \"Workshop for automated tests\",\r\n    \"mentor\": \"Test Mentor\",\r\n    \"category\": \"Programming\",\r\n    \"startsAt\": \"{{workshopDate}}\",\r\n    \"maxCapacity\": 20\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/workshops",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "workshops"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ADMIN enrolling",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Checks that administrators cannot enroll in workshops.",
+                  "pm.test(\"ADMIN enrolling returns HTTP 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "// Reads the error response from the backend.",
+                  "const data = pm.response.json();",
+                  "",
+                  "// Checks the access denied error message.",
+                  "pm.test(\"Correct forbidden error message\", function () {",
+                  "    pm.expect(data.message).to.eql(",
+                  "        \"No tienes permisos para realizar esta acción\"",
+                  "    );",
+                  "});",
+                  "",
+                  "// Checks that the protected endpoint is correct.",
+                  "pm.test(\"Correct protected endpoint\", function () {",
+                  "    pm.expect(data.path).to.eql(\"/api/workshops/1/enroll\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/workshops/1/enroll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "workshops",
+                "1",
+                "enroll"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "userPassword",
+      "value": ""
+    }
+  ]
+}
