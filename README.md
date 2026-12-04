@@ -196,6 +196,8 @@ Cancelar una inscripción solo es posible mientras el taller siga **PROGRAMADO**
 - Un usuario tiene muchas inscripciones y un taller tiene muchas inscripciones.
 - La restricción única `(user_id, workshop_id)` impide inscripciones duplicadas.
 - Los cupos disponibles no se guardan: se calculan como `max_capacity − occupied_seats`.
+- La columna `version` de `workshops` es un bloqueo optimista de JPA (`@Version`).
+- El mismo diagrama en PNG está en [database/diagrama-er.png](database/diagrama-er.png), junto al script [database/schema.sql](database/schema.sql).
 
 ## API y Swagger
 
