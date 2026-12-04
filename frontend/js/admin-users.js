@@ -33,7 +33,10 @@ async function loadUsers() {
         const editButton = el("button", "btn btn-secondary", "Editar");
         editButton.type = "button";
         editButton.addEventListener("click", () => editUser(user));
-        actionsCell.append(editButton);
+        const deleteButton = el("button", "btn btn-danger", "Eliminar");
+        deleteButton.type = "button";
+        deleteButton.addEventListener("click", () => deleteUser(user));
+        actionsCell.append(editButton, deleteButton);
         row.append(actionsCell);
 
         table.append(row);
@@ -66,6 +69,19 @@ function editUser(user) {
     document.getElementById("user-submit").textContent = "Guardar cambios";
     userCancel.classList.remove("hidden");
     userForm.scrollIntoView({ behavior: "smooth" });
+}
+
+async function deleteUser(user) {
+    if (!await confirmCancel(`¿Seguro que quieres eliminar a ${user.name}?`, "Sí, eliminar")) return;
+
+    try {
+        await apiFetch(`/api/users/${user.id}`, { method: "DELETE" });
+        if (userIdInput.value === String(user.id)) resetUserForm();
+        showAlert("Usuario eliminado", "success");
+        loadUsers();
+    } catch (error) {
+        showError(error);
+    }
 }
 
 userCancel.addEventListener("click", resetUserForm);

@@ -45,10 +45,12 @@ function renderEnrollments(enrollments) {
 }
 
 // Modal propio en lugar de confirm(); resuelve true si el usuario acepta
-function confirmCancel() {
+function confirmCancel(message = "¿Seguro que quieres cancelar esta inscripción?", acceptText = "Sí, cancelar") {
     const modal = document.getElementById("confirm-modal");
     const accept = document.getElementById("confirm-accept");
     const cancel = document.getElementById("confirm-cancel");
+    document.getElementById("confirm-message").textContent = message;
+    accept.textContent = acceptText;
     modal.classList.remove("hidden");
 
     return new Promise(resolve => {
