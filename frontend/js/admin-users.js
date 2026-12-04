@@ -16,11 +16,18 @@ async function loadUsers() {
 
     users.forEach(user => {
         const row = document.createElement("tr");
-        [user.name, user.email, user.role].forEach(value => {
+        [user.name, user.email].forEach(value => {
             const td = document.createElement("td");
             td.textContent = value;
             row.append(td);
         });
+
+        const roleCell = document.createElement("td");
+        const roleBadge = document.createElement("span");
+        roleBadge.className = `badge ${user.role === "ADMIN" ? "badge-role" : "badge-finished"}`;
+        roleBadge.textContent = ROLE_LABELS[user.role] || user.role;
+        roleCell.append(roleBadge);
+        row.append(roleCell);
         table.append(row);
     });
 

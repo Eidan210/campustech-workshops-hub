@@ -331,6 +331,11 @@ body:has(#login-section:not(.hidden)) > .footer {
   font-weight: 500;
 }
 
+/* Botón Inscribirme del modal: ocupa todo el ancho */
+.detail-body > .btn {
+  width: 100%;
+}
+
 /* Cupos: bloque propio con fondo suave */
 .detail-body > div {
   padding: var(--space-3);

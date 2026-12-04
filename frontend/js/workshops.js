@@ -127,6 +127,18 @@ async function showWorkshopDetail(id) {
             seatsBar(workshop),
             el("p", "card-meta", workshop.inscripcionAbierta ? "Inscripciones abiertas" : "Inscripciones cerradas")
         );
+
+        if (getSessionUser()?.role === "USER") {
+            const enrollButton = el("button", "btn btn-primary", "Inscribirme");
+            enrollButton.type = "button";
+            enrollButton.disabled = !workshop.inscripcionAbierta;
+            enrollButton.addEventListener("click", async () => {
+                await enrollInWorkshop(workshop.id);
+                detailModal.classList.add("hidden");
+            });
+            detailBody.append(enrollButton);
+        }
+
         detailModal.classList.remove("hidden");
     } catch (error) {
         showError(error);
