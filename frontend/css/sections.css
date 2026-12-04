@@ -220,6 +220,37 @@ body:has(#login-section:not(.hidden)) > .footer {
   gap: var(--space-2);
 }
 
+/* === Mis inscripciones: franja de color arriba de cada tarjeta === */
+#enrollment-list .card {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--space-5) + 8px);
+}
+
+#enrollment-list .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: linear-gradient(90deg, var(--color-cobalt-deep), var(--color-primary));
+}
+
+/* Fecha de inscripción en una fila con fondo suave */
+#enrollment-list .card-meta {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: #f1f4f3;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* El botón de cancelar ocupa todo el ancho de la tarjeta */
+#enrollment-list .card-actions .btn {
+  flex: 1;
+}
+
 /* === Panel de administración: caja blanca para los formularios === */
 .panel {
   margin-bottom: var(--space-6);
