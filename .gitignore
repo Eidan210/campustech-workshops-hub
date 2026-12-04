@@ -24,11 +24,15 @@ bin/
 # VS Code
 .vscode/
 
-# Sistema operativo
+# Operating system
 .DS_Store
 Thumbs.db
 
-# Logs y variables de entorno locales
+# Logs and local environment variables
 *.log
 .env
 application-local.properties
+
+# Local Postman configuration files
+/.postman/
+/postman/globals/

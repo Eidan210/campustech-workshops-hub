@@ -1,0 +1,173 @@
+/* layout.css
+   Estructura general: zona de alertas, barra de navegación, contenedor principal y rejillas. */
+
+/* === Zona de alertas (fija arriba, centrada) === */
+#alert-container {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 900;
+  pointer-events: none;
+}
+
+#alert-container > * {
+  pointer-events: auto;
+}
+
+/* === Barra de navegación (pegajosa y translúcida) === */
+#navbar {
+  position: sticky;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  z-index: 100;
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  #navbar {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Fila superior: logo a la izquierda, usuario a la derecha */
+.navbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Logo + nombre de la plataforma */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-primary-dark);
+}
+
+.navbar-logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background-image: var(--gradient-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-logo {
+  width: 24px;
+  height: 24px;
+}
+
+/* Nombre, rol y botón de cerrar sesión */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* .badge usa align-self:flex-start (para tarjetas); aquí debe centrarse en la fila */
+.navbar-user .badge {
+  align-self: center;
+}
+
+/* === Pestañas en píldora (en móvil hacen scroll horizontal) === */
+.nav-tabs {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  overflow-x: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.nav-tab {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-tab:hover {
+  background-color: #f1f4f3;
+  color: var(--color-primary-dark);
+}
+
+/* Pestaña activa: píldora con degradado */
+.nav-tab.active,
+.nav-tab.active:hover {
+  background-color: var(--color-primary);
+  background-image: var(--gradient-primary);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* === Contenedor principal === */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+/* Encabezado de cada sección (título + texto corto) */
+.section-header {
+  margin-bottom: var(--space-5);
+}
+
+.section-header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.03em;
+}
+
+/* === Rejilla de tarjetas (se adapta sola al ancho) === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+/* === Rejilla de formulario (una columna en móvil) === */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* === Pie de página === */
+.footer {
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

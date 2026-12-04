@@ -1,0 +1,355 @@
+/* sections.css
+   Estilos propios de cada vista: login, catálogo, panel de administración y usuarios. */
+
+/* === Badge del rol en la barra de navegación === */
+.badge-role {
+  background-color: var(--color-primary-light);
+  color: #003733;
+}
+
+/* === Login: pantalla completa dividida en dos paneles === */
+/* Mientras el login está visible, el contenedor principal no limita el ancho */
+.main:has(#login-section:not(.hidden)) {
+  max-width: none;
+  padding: 0;
+}
+
+/* Sin sesión el pie global sobra: el login trae el suyo */
+body:has(#login-section:not(.hidden)) > .footer {
+  display: none;
+}
+
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Panel de marca: degradado teal-cobalto con cuadrícula y brillos */
+.login-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  overflow: hidden;
+  color: var(--color-surface);
+  background: var(--gradient-hero);
+}
+
+.login-aside::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(204, 251, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(204, 251, 241, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 0% 0%, rgba(15, 118, 110, 0.55), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(2, 132, 199, 0.4), transparent 45%);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+  pointer-events: none;
+}
+
+.login-aside > * {
+  position: relative;
+}
+
+.login-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.login-logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid rgba(204, 251, 241, 0.3);
+  border-radius: var(--radius-md);
+  background-color: rgba(204, 251, 241, 0.15);
+}
+
+.login-logo {
+  width: 28px;
+  height: 28px;
+}
+
+.login-brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Lema y frase de apoyo: solo en escritorio */
+.login-tagline {
+  display: none;
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-light);
+}
+
+.login-headline {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.login-headline span {
+  background-image: linear-gradient(90deg, var(--color-primary-light), var(--color-cobalt-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-lead {
+  display: none;
+  max-width: 32rem;
+  color: var(--color-primary-light);
+}
+
+/* Red de nodos decorativa (solo escritorio) */
+.login-network {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 68%;
+  height: 44%;
+  color: var(--color-primary-light);
+  pointer-events: none;
+}
+
+.login-network line {
+  stroke: currentColor;
+  stroke-opacity: 0.25;
+  stroke-width: 1.25;
+}
+
+.login-network circle {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 7s ease-in-out infinite;
+}
+
+.login-network circle:nth-child(even) {
+  animation-duration: 9s;
+  animation-delay: 2s;
+}
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.18); }
+}
+
+/* Panel del formulario sobre cuadrícula sutil */
+.login-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.login-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.login-intro {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.login-footer {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* === Encabezado de sección: texto bajo el título === */
+.section-subtitle {
+  max-width: 65ch;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+/* === Catálogo: caja de filtros (en móvil, un campo debajo de otro) === */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Botones Filtrar y Limpiar */
+.filters-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* === Mis inscripciones: franja de color arriba de cada tarjeta === */
+#enrollment-list .card {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--space-5) + 8px);
+}
+
+#enrollment-list .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: linear-gradient(90deg, var(--color-cobalt-deep), var(--color-primary));
+}
+
+/* Fecha de inscripción en una fila con fondo suave */
+#enrollment-list .card-meta {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: #f1f4f3;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* El botón de cancelar ocupa todo el ancho de la tarjeta */
+#enrollment-list .card-actions .btn {
+  flex: 1;
+}
+
+/* === Panel de administración: caja blanca para los formularios === */
+.panel {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  margin-bottom: var(--space-4);
+  font-size: 1.125rem;
+}
+
+/* Título encima de las listas de talleres o usuarios */
+.list-title {
+  margin-bottom: var(--space-4);
+}
+
+/* Botones al final de un formulario o del modal */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Botones alineados a la derecha (modales) */
+.form-actions-end {
+  justify-content: flex-end;
+}
+
+/* === Modal de inscritos: lista con una línea por persona === */
+.attendees-list {
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attendees-list li {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.attendees-list li:last-child {
+  border-bottom: none;
+}
+
+.attendees-list li:nth-child(odd) {
+  background-color: #f7faf8;
+}
+
+/* === Modal de detalle de taller: separa los bloques de texto === */
+.detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.detail-body h2 {
+  font-size: clamp(1.375rem, 3.5vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+
+.detail-body > p:not(.card-meta) {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Mentor, categoría, inicio e inscripciones: filas con fondo suave */
+.detail-body > .card-meta {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: #f1f4f3;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* Botón Inscribirme del modal: ocupa todo el ancho */
+.detail-body > .btn {
+  width: 100%;
+}
+
+/* Cupos: bloque propio con fondo suave */
+.detail-body > div {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: #f1f4f3;
+}
+
+.detail-body > div .card-meta {
+  margin-top: var(--space-2);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* Cada campo de filtro crece para llenar la fila (desde 640px) */
+.filters-field {
+  flex: 1;
+}
