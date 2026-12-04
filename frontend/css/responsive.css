@@ -9,6 +9,10 @@
     padding: var(--space-6) var(--space-5);
   }
 
+  .panel {
+    padding: var(--space-5);
+  }
+
   /* Formularios en 2 columnas */
   .form-grid {
     grid-template-columns: 1fr 1fr;
@@ -24,23 +28,44 @@
     flex-direction: row;
     align-items: flex-end;
   }
+
+  /* El buscador gana más ancho que el selector de estado */
+  .filters-field-wide {
+    flex: 2;
+  }
 }
 
 /* === Escritorio (1024px o más) === */
 @media (min-width: 1024px) {
-  /* Login en panel dividido: bloque teal a la izquierda, formulario a la derecha */
-  .login-card {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    max-width: 880px;
+  /* Login en panel dividido: marca a la izquierda, formulario a la derecha */
+  .login {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .login-aside {
-    justify-content: center;
+    justify-content: space-between;
     padding: var(--space-6);
   }
 
+  .login-headline {
+    margin-block: auto 0;
+  }
+
+  .login-tagline,
+  .login-lead,
+  .login-network {
+    display: block;
+  }
+
+  .login-lead {
+    margin-bottom: auto;
+  }
+
   .login-body {
+    padding: var(--space-6);
+  }
+
+  .login-card {
     padding: var(--space-6);
   }
 
@@ -50,7 +75,7 @@
   }
 
   .nav-tabs {
-    padding: 0 var(--space-6);
+    padding: var(--space-2) var(--space-6);
   }
 }
 
@@ -66,5 +91,13 @@
 
   .card:hover {
     transform: none;
+  }
+
+  .login-network circle {
+    animation: none;
+  }
+
+  .modal-backdrop {
+    animation: none;
   }
 }
