@@ -10,7 +10,7 @@ Regla del equipo: todo código generado o sugerido por IA se revisa, se prueba y
 |---|---|---|---|
 | Sergio | `feat/sergio` | HTML/CSS (generación principal), `ui.js`, mentoría | Completo hasta 2026-12-03 |
 | Eidan | `feat/eidan` | — | Pendiente: lo completa Eidan |
-| Adriana | `feat/adriana` | — | Pendiente: lo completa Adriana |
+| Adriana | `feat/adriana` | utoría paso a paso del módulo de usuarios y login, revisión de código, Git y pruebas | Completo hasta 2026-12-04 |
 | Santiago | `feat/santiago` | — | Pendiente: lo completa Santiago |
 
 ---
