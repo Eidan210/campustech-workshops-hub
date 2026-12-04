@@ -3,23 +3,42 @@
 
 /* === Botones === */
 .btn {
-  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
   padding: var(--space-2) var(--space-4);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn-primary {
   background-color: var(--color-primary);
+  background-image: var(--gradient-primary);
   color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-dark);
+  background-image: var(--gradient-primary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* Botón a todo el ancho de su contenedor */
+.btn-block {
+  width: 100%;
+}
+
+.btn .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .btn-secondary {
