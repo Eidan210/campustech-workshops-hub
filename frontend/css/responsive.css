@@ -9,6 +9,10 @@
     padding: var(--space-6) var(--space-5);
   }
 
+  .panel {
+    padding: var(--space-5);
+  }
+
   /* Formularios en 2 columnas */
   .form-grid {
     grid-template-columns: 1fr 1fr;

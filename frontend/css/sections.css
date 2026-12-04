@@ -254,14 +254,16 @@ body:has(#login-section:not(.hidden)) > .footer {
 /* === Panel de administración: caja blanca para los formularios === */
 .panel {
   margin-bottom: var(--space-6);
-  padding: var(--space-5);
+  padding: var(--space-4);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .panel-title {
   margin-bottom: var(--space-4);
+  font-size: 1.125rem;
 }
 
 /* Título encima de las listas de talleres o usuarios */
@@ -289,8 +291,17 @@ body:has(#login-section:not(.hidden)) > .footer {
 }
 
 .attendees-list li {
-  padding: var(--space-2) 0;
+  padding: var(--space-3);
   border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.attendees-list li:last-child {
+  border-bottom: none;
+}
+
+.attendees-list li:nth-child(odd) {
+  background-color: #f7faf8;
 }
 
 /* === Modal de detalle de taller: separa los bloques de texto === */

@@ -2,30 +2,59 @@
    Más piezas reutilizables: tabla, campos de formulario, alertas, modal y estados vacío/carga. */
 
 /* === Tabla === */
-/* Envoltorio: permite scroll horizontal en móvil */
+/* Envoltorio: permite scroll horizontal en móvil.
+   Va como clase en los contenedores #admin-workshop-list y #user-list */
 .table-wrapper {
   overflow-x: auto;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Si la lista muestra el estado vacío, vuelve a ser un bloque sin caja */
+.table-wrapper:has(> .empty-state) {
+  overflow: visible;
+  background: none;
+  border: none;
+  box-shadow: none;
 }
 
 .table {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
 }
 
 .table th {
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   text-align: left;
-  font-size: var(--font-size-sm);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--color-text-muted);
-  background-color: var(--color-bg);
+  background-color: #f1f4f3;
 }
 
 .table td {
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.table tr:hover td {
+  background-color: #f7faf8;
+}
+
+/* Botones de acción dentro de la tabla: más compactos */
+.table .btn {
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.table .card-actions {
+  margin-top: 0;
 }
 
 /* === Campos de formulario === */
@@ -69,6 +98,11 @@
   height: 20px;
   color: var(--color-outline);
   pointer-events: none;
+}
+
+textarea.form-input {
+  min-height: 112px;
+  resize: vertical;
 }
 
 .input-icon-accent {
