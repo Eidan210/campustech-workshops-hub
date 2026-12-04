@@ -7,6 +7,7 @@ import com.campustech.hub.dto.UserUpdateRequest;
 import com.campustech.hub.exception.BusinessRuleException;
 import com.campustech.hub.exception.ResourceNotFoundException;
 import com.campustech.hub.model.User;
+import com.campustech.hub.repository.EnrollmentRepository;
 import com.campustech.hub.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -20,11 +21,13 @@ import java.util.Locale;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final EnrollmentRepository enrollmentRepository;
     private final PasswordEncoder passwordEncoder;
 
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, EnrollmentRepository enrollmentRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.enrollmentRepository = enrollmentRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -75,6 +78,19 @@ public class UserService {
         }
 
         return toResponse(user);
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+
+        // Enrollments reference the user, so deleting would break them
+        if (enrollmentRepository.existsByUserId(id)) {
+            throw new BusinessRuleException("User has enrollments and cannot be deleted");
+        }
+
+        userRepository.delete(user);
     }
 
     private String normalizeEmail(String email) {

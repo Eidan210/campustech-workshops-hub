@@ -13,6 +13,8 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     boolean existsByUserIdAndWorkshopIdAndStatus(Long userId, Long workshopId,EnrollmentStatus status);
 
+    boolean existsByUserId(Long userId);
+
     Optional<Enrollment> findByUserIdAndWorkshopId(Long userId, Long workshopId);
 
     @Query("Select e FROM Enrollment e JOIN FETCH e.workshop WHERE e.user.id = :userId ORDER BY e.enrolledAt DESC")
