@@ -20,23 +20,28 @@
 
   <!-- ===== BARRA DE NAVEGACIÓN ===== -->
   <header id="navbar" class="hidden">
-    <div class="navbar-top">
-      <div class="navbar-brand">
-        <img class="navbar-logo" src="assets/logo.svg" alt="">
-        <span>CampusTech Hub</span>
+    <div class="navbar-inner">
+      <div class="navbar-top">
+        <div class="navbar-brand">
+          <span class="navbar-logo-tile"><img class="navbar-logo" src="assets/logo.svg" alt=""></span>
+          <span>CampusTech Hub</span>
+        </div>
+        <div class="navbar-user">
+          <span id="nav-user-name"></span>
+          <span id="nav-user-role" class="badge badge-role"></span>
+          <button id="logout-button" class="btn btn-secondary" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
       </div>
-      <div class="navbar-user">
-        <span id="nav-user-name"></span>
-        <span id="nav-user-role" class="badge badge-role"></span>
-        <button id="logout-button" class="btn btn-secondary" type="button">Cerrar sesión</button>
-      </div>
+      <nav class="nav-tabs" aria-label="Secciones">
+        <button class="nav-tab" type="button" data-section="catalog-section" data-role="ALL">Catálogo</button>
+        <button class="nav-tab" type="button" data-section="my-enrollments-section" data-role="USER">Mis inscripciones</button>
+        <button class="nav-tab" type="button" data-section="admin-workshops-section" data-role="ADMIN">Gestión de talleres</button>
+        <button class="nav-tab" type="button" data-section="admin-users-section" data-role="ADMIN">Gestión de usuarios</button>
+      </nav>
     </div>
-    <nav class="nav-tabs" aria-label="Secciones">
-      <button class="nav-tab" type="button" data-section="catalog-section" data-role="ALL">Catálogo</button>
-      <button class="nav-tab" type="button" data-section="my-enrollments-section" data-role="USER">Mis inscripciones</button>
-      <button class="nav-tab" type="button" data-section="admin-workshops-section" data-role="ADMIN">Gestión de talleres</button>
-      <button class="nav-tab" type="button" data-section="admin-users-section" data-role="ADMIN">Gestión de usuarios</button>
-    </nav>
   </header>
 
   <main id="main-content" class="main">
@@ -112,11 +117,18 @@
     <section id="catalog-section" class="hidden" aria-labelledby="catalog-title">
       <div class="section-header">
         <h1 id="catalog-title">Catálogo de talleres</h1>
-        <p class="section-subtitle">Busca un taller y revisa los cupos disponibles.</p>
+        <p class="section-subtitle">Explora los talleres e inscríbete antes de que se agoten los cupos.</p>
       </div>
 
       <!-- Filtros de búsqueda -->
       <div class="filters" role="search">
+        <div class="form-field filters-field filters-field-wide">
+          <label class="form-label" for="filter-category">Buscar por categoría o tema</label>
+          <div class="input-wrap">
+            <svg class="input-icon input-icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="filter-category" class="form-input" type="text" name="category" placeholder="Categoría o tecnología">
+          </div>
+        </div>
         <div class="form-field filters-field">
           <label class="form-label" for="filter-status">Estado</label>
           <select id="filter-status" class="form-input" name="status">
@@ -126,10 +138,6 @@
             <option value="FINISHED">Finalizado</option>
             <option value="CANCELLED">Cancelado</option>
           </select>
-        </div>
-        <div class="form-field filters-field">
-          <label class="form-label" for="filter-category">Categoría</label>
-          <input id="filter-category" class="form-input" type="text" name="category" placeholder="Categoría o tecnología">
         </div>
         <div class="filters-actions">
           <button id="filter-apply" class="btn btn-primary" type="button">Filtrar</button>

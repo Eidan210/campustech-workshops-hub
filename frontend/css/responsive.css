@@ -24,6 +24,11 @@
     flex-direction: row;
     align-items: flex-end;
   }
+
+  /* El buscador gana más ancho que el selector de estado */
+  .filters-field-wide {
+    flex: 2;
+  }
 }
 
 /* === Escritorio (1024px o más) === */
@@ -66,7 +71,7 @@
   }
 
   .nav-tabs {
-    padding: 0 var(--space-6);
+    padding: var(--space-2) var(--space-6);
   }
 }
 

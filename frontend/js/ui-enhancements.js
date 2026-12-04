@@ -17,3 +17,17 @@
         button.setAttribute("aria-label", reveal ? "Ocultar contraseña" : "Mostrar contraseña");
     });
 })();
+
+// Marca con aria-current la pestaña activa (solo lee la clase .active que pone ui.js)
+(function () {
+    const tabs = document.querySelectorAll(".nav-tab");
+    const sync = () => {
+        tabs.forEach(tab => {
+            if (tab.classList.contains("active")) tab.setAttribute("aria-current", "page");
+            else tab.removeAttribute("aria-current");
+        });
+    };
+    const observer = new MutationObserver(sync);
+    tabs.forEach(tab => observer.observe(tab, { attributes: true, attributeFilter: ["class"] }));
+    sync();
+})();

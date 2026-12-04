@@ -71,6 +71,10 @@
   pointer-events: none;
 }
 
+.input-icon-accent {
+  color: var(--color-primary);
+}
+
 .input-wrap .form-input {
   padding-left: 44px;
 }
@@ -189,6 +193,12 @@
   color: var(--color-text-muted);
   border: 2px dashed var(--color-border);
   border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+/* Dentro de una rejilla ocupa todas las columnas */
+.card-grid > .empty-state {
+  grid-column: 1 / -1;
 }
 
 .loading {
