@@ -457,10 +457,10 @@ pruebas de autenticación y autorización.
 
 | Integrante | Rama | Responsabilidad |
 |---|---|---|
-| Eidan | `feat/eidan` | Talleres e inscripciones, esqueleto del repositorio y esquema SQL |
-| Adriana | `feat/adriana` | Usuarios, login, registro interno y ADMIN inicial |
-| Santiago | `feat/santiago` | JWT, `SecurityConfig`, CORS y colección de Postman |
-| Sergio | `feat/sergio` | Manejo global de errores, Swagger, HTML/CSS, `ui.js` y documentación |
+| Eidan Alexander Carreño Cuadros | `feat/eidan` | Talleres e inscripciones, esqueleto del repositorio y esquema SQL |
+| Adriana Marcela Reatigui | `feat/adriana` | Usuarios, login, registro interno y ADMIN inicial |
+| Santiago Becerra Vasquez | `feat/santiago` | JWT, `SecurityConfig`, CORS y colección de Postman |
+| Sergio Daniel Florez Lopez | `feat/sergio` | Manejo global de errores, Swagger, HTML/CSS, `ui.js` y documentación |
 
 - Nadie trabaja directamente sobre `main`. Cada integrante tiene su rama y la integra a `develop` con un Pull Request; la revisión por un compañero es la práctica acordada.
 - Los commits son pequeños y siguen la convención `feat:`, `fix:`, `refactor:`, `docs:` y `test:`.
