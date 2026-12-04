@@ -208,7 +208,51 @@ Al terminar la Fase 7 entrega solo: el árbol final de archivos, el resultado de
 
 ## Adriana
 
-> Pendiente: Adriana completa este apartado con fecha, herramienta, prompt, archivos intervenidos y cómo validó el código.
+### Entrada 1 — Planeación y flujo de Git
+
+- **Fecha:** 2026-11-30 y 2026-12-01
+- **Herramienta / modelo:** Claude (Opus 5.5), app de Claude
+- **Para qué:** entender el enunciado y la rúbrica, revisar la división del trabajo y aprender el flujo de ramas y Pull Requests.
+- **Prompt (resumen):** "Mira el proyecto y ayúdame a entender qué me toca a mí", "hice el PR a main en vez de develop, ¿cómo lo arreglo?".
+- **Archivos intervenidos:** ninguno directamente.
+- **Validaciones:** creé la rama `feat/adriana` desde `develop` y la subí. Corregí el PR #1, que había ido a `main` por error, devolviendo `main` al commit inicial `ed8ca20`, y abrí el PR correcto hacia `develop`.
+
+### Entrada 2 — Tutoría del módulo de usuarios (backend)
+
+- **Fecha:** 2026-11-30 a 2026-12-02
+- **Herramienta / modelo:** Claude (Opus 5.5), app de Claude, con acceso de lectura a mi carpeta del proyecto para revisar lo que yo escribía
+- **Para qué:** construir el módulo paso a paso, una clase a la vez, siguiendo el estilo del proyecto `todolist` del profesor y de mi proyecto anterior (Blushbar). Claude explicaba cada concepto, daba la estructura o el fragmento de código y revisaba lo que yo escribía. También me hizo ejercicios de completar código y preguntas para comprobar que entendía.
+- **Prompt (resumen):** "Explícame qué es un passwordHash", "¿qué hace el AuthenticationManager?", "¿qué es Bearer y por qué va en la respuesta del login?".
+- **Archivos intervenidos:**
+  - `model/Role.java`, `model/User.java`
+  - `repository/UserRepository.java`
+  - `dto/UserRequest.java`, `dto/UserResponse.java`, `dto/LoginRequest.java`, `dto/LoginResponse.java`
+  - `service/UserService.java`, `service/AuthService.java`
+  - `controller/UserController.java`, `controller/AuthController.java`
+  - `config/DataInitializer.java` y las propiedades `app.admin.*` en `application.properties` y `application-example.properties`
+- **Correcciones que Claude señaló en mi código:** `package` escrito con mayúscula y el valor `ROLE` en lugar de `USER` en el enum; `@Size(min = 12)` copiado por error en el email del `UserRequest`; los DTOs cruzados en la firma de `login` (`UserRequest` en lugar de `LoginRequest`); un paréntesis de más en `DataInitializer`.
+- **Validaciones:**
+  - Revisé y entendí cada clase antes de commitearla; los commits los hice yo, uno por clase.
+  - Resolví a mano el conflicto de `application.properties` al traer `develop` (se conservaron las líneas de JWT de Santiago y las del admin inicial).
+
+### Entrada 3 — Frontend: `auth.js` y `admin-users.js`
+
+- **Fecha:** 2026-12-02 a 2026-12-04
+- **Herramienta / modelo:** Claude (Opus 5.5), app de Claude
+- **Para qué:** escribir paso a paso el login y la gestión de usuarios en JavaScript, repasando `fetch`, `async/await`, `localStorage` y `try/catch`.
+- **Prompt (resumen):** "Explícame cada línea, no recuerdo bien JavaScript", "mi profe dijo que `innerHTML` es mala práctica, ¿cómo lo hago bien?".
+- **Archivos intervenidos:** `frontend/js/auth.js`, `frontend/js/admin-users.js`
+- **Decisiones:** la tabla de usuarios se arma con `createElement` y `textContent` en lugar de `innerHTML`, para evitar XSS. El 2026-12-04, por recomendación de Sergio, el login termina con `startSession()` y los errores se muestran con `showError()` de `ui.js`.
+- **Validaciones:** los nombres guardados en `localStorage` (`"token"` y `"user"`) y el uso de `apiFetch` se acordaron con Santiago y Sergio.
+
+
+### Entrada 4 — Pruebas unitarias
+
+- **Fecha:** 2026-12-03
+- **Herramienta / modelo:** Claude (Opus 5.5), app de Claude
+- **Para qué:** aprender qué es una prueba unitaria, qué son JUnit y Mockito, y escribir la primera prueba del `UserService`.
+- **Archivos intervenidos:** `backend/src/test/java/com/campustech/hub/service/UserServiceTest.java`
+- **Validaciones:** ejecuté la prueba en IntelliJ y pasó (1 prueba, 0 fallos).
 
 ## Santiago
 
