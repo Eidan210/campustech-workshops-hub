@@ -246,6 +246,7 @@
       <div class="panel">
         <h2 class="panel-title">Nuevo usuario</h2>
         <form id="user-form" class="form-grid">
+          <input id="user-id" type="hidden">
           <div class="form-field">
             <label class="form-label" for="user-name">Nombre</label>
             <input id="user-name" class="form-input" type="text" name="name" autocomplete="off" required>
@@ -257,7 +258,7 @@
           <div class="form-field">
             <label class="form-label" for="user-password">Contraseña</label>
             <input id="user-password" class="form-input" type="password" name="password" minlength="12" autocomplete="new-password" aria-describedby="user-password-hint" required>
-            <p id="user-password-hint" class="form-hint">Mínimo 12 caracteres</p>
+            <p id="user-password-hint" class="form-hint">Mínimo 12 caracteres. Al editar, déjala vacía para no cambiarla.</p>
           </div>
           <div class="form-field">
             <label class="form-label" for="user-role">Rol</label>
@@ -267,7 +268,8 @@
             </select>
           </div>
           <div class="form-actions form-field-full">
-            <button class="btn btn-primary" type="submit">Registrar usuario</button>
+            <button id="user-submit" class="btn btn-primary" type="submit">Registrar usuario</button>
+            <button id="user-cancel" class="btn btn-secondary hidden" type="button">Cancelar</button>
           </div>
         </form>
       </div>

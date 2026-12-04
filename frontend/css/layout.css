@@ -90,6 +90,11 @@
   font-weight: 600;
 }
 
+/* .badge usa align-self:flex-start (para tarjetas); aquí debe centrarse en la fila */
+.navbar-user .badge {
+  align-self: center;
+}
+
 /* === Pestañas en píldora (en móvil hacen scroll horizontal) === */
 .nav-tabs {
   display: flex;
