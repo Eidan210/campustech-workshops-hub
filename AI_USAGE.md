@@ -271,11 +271,11 @@ Al terminar la Fase 7 entrega solo: el árbol final de archivos, el resultado de
 
 ### Entrada 4 — Pruebas unitarias
 
-- **Fecha:** 2026-12-03
+- **Fecha:** 2026-12-03 y 2026-12-04
 - **Herramienta / modelo:** Claude (Opus 5.5), app de Claude
-- **Para qué:** aprender qué es una prueba unitaria, qué son JUnit y Mockito, y escribir la primera prueba del `UserService`.
+- **Para qué:** aprender qué es una prueba unitaria, qué son JUnit y Mockito, y escribir las pruebas del `UserService`.
 - **Archivos intervenidos:** `backend/src/test/java/com/campustech/hub/service/UserServiceTest.java`
-- **Validaciones:** ejecuté la prueba en IntelliJ y pasó (1 prueba, 0 fallos).
+- **Validaciones:** ejecuté las pruebas en IntelliJ y pasaron (3 pruebas, 0 fallos): email repetido, creación con contraseña encriptada y email normalizado, y listado de usuarios.
 
 ## Santiago
 
