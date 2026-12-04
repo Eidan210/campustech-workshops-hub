@@ -9,13 +9,8 @@ Regla del equipo: todo código generado o sugerido por IA se revisa, se prueba y
 | Integrante | Rama | Uso de IA | Estado del registro |
 |---|---|---|---|
 | Sergio | `feat/sergio` | HTML/CSS (generación principal), `ui.js`, mentoría | Completo hasta 2026-12-03 |
-<<<<<<< HEAD
-| Eidan   | ... | — | Pendiente: lo completa Eidan |                    ← tu versión vieja de Eidan
-| Adriana | ... | utoría paso a paso... | Completo hasta 2026-12-04 |  ← tu fila nueva ✅
-=======
-| Eidan   | ... | Tutoría del backend, borrador... | Completo... |       ← Eidan ya actualizó la suya ✅
-| Adriana | ... | — | Pendiente: lo completa Adriana |                 ← tu fila vieja
->>>>>>> 5aeb05c...
+| Eidan | `feat/eidan` | Tutoría del backend, borrador y corrección de los módulos JS de talleres e inscripciones | Completo, falta el prompt de la Entrada 2 |
+| Adriana | `feat/adriana` | Tutoría paso a paso del módulo de usuarios y login, revisión de código, Git y pruebas | Completo hasta 2026-12-04 |
 | Santiago | `feat/santiago` | — | Pendiente: lo completa Santiago |
 
 ---
