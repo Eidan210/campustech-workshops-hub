@@ -124,6 +124,14 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+/* === Modal de detalle de taller: separa los bloques de texto === */
+.detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
 /* Cada campo de filtro crece para llenar la fila (desde 640px) */
 .filters-field {
   flex: 1;

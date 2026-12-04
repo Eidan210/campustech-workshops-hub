@@ -98,6 +98,16 @@
 
       <!-- Resultados (los dibuja el JS) -->
       <div id="workshop-list" class="card-grid"></div>
+
+      <!-- Ventana modal con el detalle de un taller -->
+      <div id="workshop-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Detalle del taller">
+        <div class="modal">
+          <div id="workshop-detail-body" class="detail-body"></div>
+          <div class="form-actions">
+            <button id="workshop-detail-close" class="btn btn-secondary" type="button">Cerrar</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== MIS INSCRIPCIONES ===== -->
@@ -133,7 +143,7 @@
           </div>
           <div class="form-field form-field-full">
             <label class="form-label" for="workshop-description">Descripción</label>
-            <textarea id="workshop-description" class="form-input" name="description" rows="4" maxlength="500"></textarea>
+            <textarea id="workshop-description" class="form-input" name="description" rows="4" maxlength="500" required></textarea>
             <p class="form-hint">Máximo 500 caracteres</p>
           </div>
           <div class="form-field">
