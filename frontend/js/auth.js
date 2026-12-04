@@ -1,5 +1,3 @@
-const API_URL = "http://localhost:8080";
-
 const loginForm = document.getElementById("login-form");
 const loginError = document.getElementById("login-error");
 
@@ -10,29 +8,24 @@ loginForm.addEventListener("submit", async (event) => {
     const email = document.getElementById("login-email").value;
     const password = document.getElementById("login-password").value;
 
+    try {
+        const data = await apiFetch("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ email, password })
+        });
 
-    const response = await fetch(`${API_URL}/api/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
-    });
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify({
+            name: data.name,
+            email: data.email,
+            role: data.role
+        }));
 
-    const data = await response.json();
-
-    if (!response.ok) {
-        loginError.textContent = data.message;
+        loginForm.reset();
+        startSession();
+    } catch (error) {
+        // Network failures have no backend message
+        loginError.textContent = error.status ? error.message : "No se pudo conectar con el servidor";
         loginError.classList.remove("hidden");
-        return;
     }
-
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify({
-        name: data.name,
-        email: data.email,
-        role: data.role
-    }));
-
-    document.getElementById("login-section").classList.add("hidden");
-    document.getElementById("navbar").classList.remove("hidden");
-
 });
