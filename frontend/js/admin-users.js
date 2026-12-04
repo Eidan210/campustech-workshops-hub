@@ -36,7 +36,9 @@ async function loadUsers() {
         const deleteButton = el("button", "btn btn-danger", "Eliminar");
         deleteButton.type = "button";
         deleteButton.addEventListener("click", () => deleteUser(user));
-        actionsCell.append(editButton, deleteButton);
+        actionsCell.append(editButton);
+        // An admin cannot delete their own account
+        if (user.email !== getSessionUser()?.email) actionsCell.append(deleteButton);
         row.append(actionsCell);
 
         table.append(row);

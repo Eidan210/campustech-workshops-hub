@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -72,16 +73,16 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Delete a user", description = "Deletes a user that has no enrollments. Only ADMIN can do it.")
+    @Operation(summary = "Delete a user", description = "Deletes a user that has no enrollments. An admin cannot delete their own account. Only ADMIN can do it.")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "User deleted"),
             @ApiResponse(responseCode = "401", description = "Missing or invalid token"),
             @ApiResponse(responseCode = "403", description = "Only ADMIN can delete users"),
             @ApiResponse(responseCode = "404", description = "User not found"),
-            @ApiResponse(responseCode = "409", description = "User has enrollments")
+            @ApiResponse(responseCode = "409", description = "User has enrollments or is the logged-in admin")
     })
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        userService.delete(id);
+    public ResponseEntity<Void> delete(@PathVariable Long id, Authentication authentication) {
+        userService.delete(id, authentication.getName());
         return ResponseEntity.noContent().build();
     }
 

@@ -81,9 +81,13 @@ public class UserService {
     }
 
     @Transactional
-    public void delete(Long id) {
+    public void delete(Long id, String currentEmail) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+
+        if (user.getEmail().equals(currentEmail)) {
+            throw new BusinessRuleException("You cannot delete your own account");
+        }
 
         // Enrollments reference the user, so deleting would break them
         if (enrollmentRepository.existsByUserId(id)) {
