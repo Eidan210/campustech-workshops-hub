@@ -4,13 +4,18 @@ Registro cronológico de cada herramienta o modelo de IA usado en CampusTech Hub
 
 Regla del equipo: todo código generado o sugerido por IA se revisa, se prueba y se explica por quien lo commitea. Los commits se hacen manualmente.
 
-## Resumen por integrante
+## Resumen por integrantes
 
 | Integrante | Rama | Uso de IA | Estado del registro |
 |---|---|---|---|
 | Sergio | `feat/sergio` | HTML/CSS (generación principal), `ui.js`, mentoría | Completo hasta 2026-12-03 |
-| Eidan | `feat/eidan` | — | Pendiente: lo completa Eidan |
-| Adriana | `feat/adriana` | utoría paso a paso del módulo de usuarios y login, revisión de código, Git y pruebas | Completo hasta 2026-12-04 |
+<<<<<<< HEAD
+| Eidan   | ... | — | Pendiente: lo completa Eidan |                    ← tu versión vieja de Eidan
+| Adriana | ... | utoría paso a paso... | Completo hasta 2026-12-04 |  ← tu fila nueva ✅
+=======
+| Eidan   | ... | Tutoría del backend, borrador... | Completo... |       ← Eidan ya actualizó la suya ✅
+| Adriana | ... | — | Pendiente: lo completa Adriana |                 ← tu fila vieja
+>>>>>>> 5aeb05c...
 | Santiago | `feat/santiago` | — | Pendiente: lo completa Santiago |
 
 ---
@@ -204,7 +209,30 @@ Al terminar la Fase 7 entrega solo: el árbol final de archivos, el resultado de
 
 ## Eidan
 
-> Pendiente: Eidan completa este apartado con fecha, herramienta, prompt, archivos intervenidos y cómo validó el código.
+### Entrada 1 — Tutoría del backend
+
+- **Fecha:** 2026-11-30 a 2026-12-03
+- **Herramienta / modelo:** Claude (app de Claude)
+- **Para qué:** obtener las rúbricas paso a paso, pedir explicaciones de conceptos (JPA, bloqueo pesimista, `@PreAuthorize`, Mockito) y recibir revisión del código que Eidan escribió.
+- **Archivos intervenidos:** entidades, repositorios, servicios, DTOs y controladores de talleres e inscripciones, pruebas y `database/schema.sql`.
+- **Validaciones:** compiló el proyecto, ejecutó `./gradlew test` con resultado en verde y probó los endpoints en Swagger.
+
+### Entrada 2 — Borrador de los módulos JS
+
+- **Fecha:** 2026-12-03
+- **Herramienta / modelo:** Claude
+- **Para qué:** generar un primer borrador de `workshops.js`, `enrollments.js` y `admin-workshops.js` a partir de una lista de requisitos.
+- **Prompt:** **[completar: pegar el prompt o la lista de requisitos usada]**
+- **Archivos intervenidos:** `frontend/js/workshops.js`, `frontend/js/enrollments.js`, `frontend/js/admin-workshops.js`
+- **Validaciones:** el borrador se revisó con Claude (Entrada 3).
+
+### Entrada 3 — Revisión y corrección del frontend
+
+- **Fecha:** 2026-12-04
+- **Herramienta / modelo:** Claude
+- **Para qué:** revisar los tres archivos JS. Claude corrigió cuatro problemas: la lista de inscripciones no se pintaba, el modal usaba `showModal()` sobre un `div`, había una carga de datos antes del login y los errores no se mostraban.
+- **Archivos intervenidos:** `frontend/js/workshops.js`, `frontend/js/enrollments.js`, `frontend/js/admin-workshops.js`
+- **Validaciones:** prueba con el HTML real y un backend simulado, y prueba manual en Live Server como USER y como ADMIN.
 
 ## Adriana
 

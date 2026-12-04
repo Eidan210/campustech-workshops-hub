@@ -40,4 +40,14 @@ public class User {
         this.passwordHash = passwordHash;
         this.role = role;
     }
+
+    public void update(String name, String email, Role role) {
+        this.name = name;
+        this.email = email;
+        this.role = role;
+    }
+
+    public void changePasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
 }

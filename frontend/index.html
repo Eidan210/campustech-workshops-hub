@@ -20,50 +20,96 @@
 
   <!-- ===== BARRA DE NAVEGACIÓN ===== -->
   <header id="navbar" class="hidden">
-    <div class="navbar-top">
-      <div class="navbar-brand">
-        <img class="navbar-logo" src="assets/logo.svg" alt="">
-        <span>CampusTech Hub</span>
+    <div class="navbar-inner">
+      <div class="navbar-top">
+        <div class="navbar-brand">
+          <span class="navbar-logo-tile"><img class="navbar-logo" src="assets/logo.svg" alt=""></span>
+          <span>CampusTech Hub</span>
+        </div>
+        <div class="navbar-user">
+          <span id="nav-user-name"></span>
+          <span id="nav-user-role" class="badge badge-role"></span>
+          <button id="logout-button" class="btn btn-secondary" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
       </div>
-      <div class="navbar-user">
-        <span id="nav-user-name"></span>
-        <span id="nav-user-role" class="badge badge-role"></span>
-        <button id="logout-button" class="btn btn-secondary" type="button">Cerrar sesión</button>
-      </div>
+      <nav class="nav-tabs" aria-label="Secciones">
+        <button class="nav-tab" type="button" data-section="catalog-section" data-role="ALL">Catálogo</button>
+        <button class="nav-tab" type="button" data-section="my-enrollments-section" data-role="USER">Mis inscripciones</button>
+        <button class="nav-tab" type="button" data-section="admin-workshops-section" data-role="ADMIN">Gestión de talleres</button>
+        <button class="nav-tab" type="button" data-section="admin-users-section" data-role="ADMIN">Gestión de usuarios</button>
+      </nav>
     </div>
-    <nav class="nav-tabs" aria-label="Secciones">
-      <button class="nav-tab" type="button" data-section="catalog-section" data-role="ALL">Catálogo</button>
-      <button class="nav-tab" type="button" data-section="my-enrollments-section" data-role="USER">Mis inscripciones</button>
-      <button class="nav-tab" type="button" data-section="admin-workshops-section" data-role="ADMIN">Gestión de talleres</button>
-      <button class="nav-tab" type="button" data-section="admin-users-section" data-role="ADMIN">Gestión de usuarios</button>
-    </nav>
   </header>
 
   <main id="main-content" class="main">
 
     <!-- ===== LOGIN ===== -->
     <section id="login-section" class="login" aria-labelledby="login-title">
-      <div class="login-card">
-        <div class="login-aside">
-          <img class="login-logo" src="assets/logo.svg" alt="">
-          <p class="login-brand">CampusTech Hub</p>
-          <p class="login-tagline">Talleres y mentorías técnicas para tu campus.</p>
+      <div class="login-aside">
+        <div class="login-mark">
+          <div class="login-logo-tile">
+            <img class="login-logo" src="assets/logo.svg" alt="">
+          </div>
+          <div>
+            <p class="login-brand">CampusTech Hub</p>
+            <p class="login-tagline">Talleres y mentorías técnicas para tu campus.</p>
+          </div>
         </div>
-        <div class="login-body">
-          <h1 id="login-title">Iniciar sesión</h1>
-          <form id="login-form" class="login-form">
-            <div class="form-field">
-              <label class="form-label" for="login-email">Correo electrónico</label>
-              <input id="login-email" class="form-input" type="email" name="email" autocomplete="email" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="login-password">Contraseña</label>
-              <input id="login-password" class="form-input" type="password" name="password" autocomplete="current-password" required>
-            </div>
-            <p id="login-error" class="form-error hidden"></p>
-            <button class="btn btn-primary" type="submit">Iniciar sesión</button>
-          </form>
+        <p class="login-headline">Aprende <span>construyendo</span></p>
+        <p class="login-lead">Talleres prácticos con mentores de la facultad.</p>
+        <svg class="login-network" viewBox="0 0 420 280" fill="none" aria-hidden="true" focusable="false">
+          <line x1="90" y1="250" x2="165" y2="185"></line>
+          <line x1="165" y1="185" x2="250" y2="215"></line>
+          <line x1="250" y1="215" x2="335" y2="135"></line>
+          <line x1="335" y1="135" x2="395" y2="165"></line>
+          <line x1="165" y1="185" x2="215" y2="110"></line>
+          <line x1="215" y1="110" x2="335" y2="135"></line>
+          <line x1="335" y1="135" x2="370" y2="55"></line>
+          <circle cx="90" cy="250" r="4"></circle>
+          <circle cx="165" cy="185" r="5"></circle>
+          <circle cx="215" cy="110" r="4.5"></circle>
+          <circle cx="250" cy="215" r="5.5"></circle>
+          <circle cx="335" cy="135" r="6"></circle>
+          <circle cx="370" cy="55" r="4.5"></circle>
+          <circle cx="395" cy="165" r="4"></circle>
+        </svg>
+      </div>
+      <div class="login-body">
+        <div class="login-stage">
+          <div class="login-card">
+            <h1 id="login-title">Iniciar sesión</h1>
+            <p class="login-intro">Accede con tu cuenta para explorar los talleres.</p>
+            <form id="login-form" class="login-form">
+              <div class="form-field">
+                <label class="form-label" for="login-email">Correo electrónico</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                  <input id="login-email" class="form-input" type="email" name="email" autocomplete="email" inputmode="email" placeholder="correo@universidad.edu" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="login-password">Contraseña</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                  <input id="login-password" class="form-input has-toggle" type="password" name="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+                  <button id="toggle-password" class="input-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden><path d="M3 3l18 18"></path><path d="M10.6 6.1A10.7 10.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6A16.6 16.6 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.4-1"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>
+                  </button>
+                </div>
+              </div>
+              <p id="login-error" class="form-error hidden" role="alert"></p>
+              <button class="btn btn-primary btn-block" type="submit">
+                <span>Entrar al laboratorio</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </form>
+          </div>
         </div>
+        <p class="login-footer">CampusTech Hub · Talleres y mentorías técnicas</p>
       </div>
     </section>
 
@@ -71,11 +117,18 @@
     <section id="catalog-section" class="hidden" aria-labelledby="catalog-title">
       <div class="section-header">
         <h1 id="catalog-title">Catálogo de talleres</h1>
-        <p class="section-subtitle">Busca un taller y revisa los cupos disponibles.</p>
+        <p class="section-subtitle">Explora los talleres e inscríbete antes de que se agoten los cupos.</p>
       </div>
 
       <!-- Filtros de búsqueda -->
       <div class="filters" role="search">
+        <div class="form-field filters-field filters-field-wide">
+          <label class="form-label" for="filter-category">Buscar por categoría o tema</label>
+          <div class="input-wrap">
+            <svg class="input-icon input-icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="filter-category" class="form-input" type="text" name="category" placeholder="Categoría o tecnología">
+          </div>
+        </div>
         <div class="form-field filters-field">
           <label class="form-label" for="filter-status">Estado</label>
           <select id="filter-status" class="form-input" name="status">
@@ -86,10 +139,6 @@
             <option value="CANCELLED">Cancelado</option>
           </select>
         </div>
-        <div class="form-field filters-field">
-          <label class="form-label" for="filter-category">Categoría</label>
-          <input id="filter-category" class="form-input" type="text" name="category" placeholder="Categoría o tecnología">
-        </div>
         <div class="filters-actions">
           <button id="filter-apply" class="btn btn-primary" type="button">Filtrar</button>
           <button id="filter-clear" class="btn btn-secondary" type="button">Limpiar</button>
@@ -98,13 +147,28 @@
 
       <!-- Resultados (los dibuja el JS) -->
       <div id="workshop-list" class="card-grid"></div>
+
+      <!-- Ventana modal con el detalle de un taller -->
+      <div id="workshop-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Detalle del taller">
+        <div class="modal modal-detail">
+          <div class="modal-banner" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" focusable="false"><path d="M20 100 60 20l40 80Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path><circle cx="60" cy="68" r="14" stroke="currentColor" stroke-width="4"></circle></svg>
+          </div>
+          <div class="modal-content">
+            <div id="workshop-detail-body" class="detail-body"></div>
+            <div class="form-actions form-actions-end">
+              <button id="workshop-detail-close" class="btn btn-secondary" type="button">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== MIS INSCRIPCIONES ===== -->
     <section id="my-enrollments-section" class="hidden" aria-labelledby="my-enrollments-title">
       <div class="section-header">
         <h1 id="my-enrollments-title">Mis inscripciones</h1>
-        <p class="section-subtitle">Talleres en los que estás inscrito.</p>
+        <p class="section-subtitle">Consulta el estado de tus talleres y cancela tu cupo si no podrás asistir.</p>
       </div>
 
       <!-- Lista de inscripciones (la dibuja el JS) -->
@@ -133,7 +197,7 @@
           </div>
           <div class="form-field form-field-full">
             <label class="form-label" for="workshop-description">Descripción</label>
-            <textarea id="workshop-description" class="form-input" name="description" rows="4" maxlength="500"></textarea>
+            <textarea id="workshop-description" class="form-input" name="description" rows="4" maxlength="500" required></textarea>
             <p class="form-hint">Máximo 500 caracteres</p>
           </div>
           <div class="form-field">
@@ -157,7 +221,7 @@
 
       <!-- Lista de talleres con acciones (la dibuja el JS) -->
       <h2 class="list-title">Talleres registrados</h2>
-      <div id="admin-workshop-list"></div>
+      <div id="admin-workshop-list" class="table-wrapper"></div>
 
       <!-- Ventana modal con los inscritos de un taller -->
       <div id="attendees-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="attendees-title">
@@ -171,6 +235,17 @@
       </div>
     </section>
 
+    <!-- Confirmación para cancelar una inscripción -->
+    <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-message">
+      <div class="modal">
+        <h2 id="confirm-message">¿Seguro que quieres cancelar esta inscripción?</h2>
+        <div class="form-actions">
+          <button id="confirm-cancel" class="btn btn-secondary" type="button">Volver</button>
+          <button id="confirm-accept" class="btn btn-danger" type="button">Sí, cancelar</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ===== GESTIÓN DE USUARIOS ===== -->
     <section id="admin-users-section" class="hidden" aria-labelledby="admin-users-title">
       <div class="section-header">
@@ -182,6 +257,7 @@
       <div class="panel">
         <h2 class="panel-title">Nuevo usuario</h2>
         <form id="user-form" class="form-grid">
+          <input id="user-id" type="hidden">
           <div class="form-field">
             <label class="form-label" for="user-name">Nombre</label>
             <input id="user-name" class="form-input" type="text" name="name" autocomplete="off" required>
@@ -193,7 +269,7 @@
           <div class="form-field">
             <label class="form-label" for="user-password">Contraseña</label>
             <input id="user-password" class="form-input" type="password" name="password" minlength="12" autocomplete="new-password" aria-describedby="user-password-hint" required>
-            <p id="user-password-hint" class="form-hint">Mínimo 12 caracteres</p>
+            <p id="user-password-hint" class="form-hint">Mínimo 12 caracteres. Al editar, déjala vacía para no cambiarla.</p>
           </div>
           <div class="form-field">
             <label class="form-label" for="user-role">Rol</label>
@@ -203,14 +279,15 @@
             </select>
           </div>
           <div class="form-actions form-field-full">
-            <button class="btn btn-primary" type="submit">Registrar usuario</button>
+            <button id="user-submit" class="btn btn-primary" type="submit">Registrar usuario</button>
+            <button id="user-cancel" class="btn btn-secondary hidden" type="button">Cancelar</button>
           </div>
         </form>
       </div>
 
       <!-- Lista de usuarios (la dibuja el JS) -->
       <h2 class="list-title">Usuarios registrados</h2>
-      <div id="user-list"></div>
+      <div id="user-list" class="table-wrapper"></div>
     </section>
 
   </main>
@@ -228,5 +305,6 @@
   <script src="js/enrollments.js" defer></script>
   <script src="js/admin-workshops.js" defer></script>
   <script src="js/admin-users.js" defer></script>
+  <script src="js/ui-enhancements.js" defer></script>
 </body>
 </html>

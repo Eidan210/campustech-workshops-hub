@@ -3,8 +3,11 @@ package com.campustech.hub.service;
 
 import com.campustech.hub.dto.UserRequest;
 import com.campustech.hub.dto.UserResponse;
+import com.campustech.hub.dto.UserUpdateRequest;
 import com.campustech.hub.exception.BusinessRuleException;
+import com.campustech.hub.exception.ResourceNotFoundException;
 import com.campustech.hub.model.User;
+import com.campustech.hub.repository.EnrollmentRepository;
 import com.campustech.hub.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,11 +21,13 @@ import java.util.Locale;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final EnrollmentRepository enrollmentRepository;
     private final PasswordEncoder passwordEncoder;
 
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, EnrollmentRepository enrollmentRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.enrollmentRepository = enrollmentRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -52,6 +57,44 @@ public class UserService {
                 .stream()
                 .map(this::toResponse)
                 .toList();
+    }
+
+    @Transactional
+    public UserResponse update(Long id, UserUpdateRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+
+        String email = normalizeEmail(request.email());
+
+        // The email may stay the same, but it cannot belong to another user
+        if (userRepository.findByEmail(email).filter(other -> !other.getId().equals(id)).isPresent()) {
+            throw new BusinessRuleException("Email is already registered");
+        }
+
+        user.update(request.name().strip(), email, request.role());
+
+        if (request.password() != null && !request.password().isBlank()) {
+            user.changePasswordHash(passwordEncoder.encode(request.password()));
+        }
+
+        return toResponse(user);
+    }
+
+    @Transactional
+    public void delete(Long id, String currentEmail) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+
+        if (user.getEmail().equals(currentEmail)) {
+            throw new BusinessRuleException("You cannot delete your own account");
+        }
+
+        // Enrollments reference the user, so deleting would break them
+        if (enrollmentRepository.existsByUserId(id)) {
+            throw new BusinessRuleException("User has enrollments and cannot be deleted");
+        }
+
+        userRepository.delete(user);
     }
 
     private String normalizeEmail(String email) {
