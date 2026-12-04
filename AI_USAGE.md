@@ -4,7 +4,7 @@ Registro cronológico de cada herramienta o modelo de IA usado en CampusTech Hub
 
 Regla del equipo: todo código generado o sugerido por IA se revisa, se prueba y se explica por quien lo commitea. Los commits se hacen manualmente.
 
-## Resumen por integrante
+## Resumen por integrantes
 
 | Integrante | Rama | Uso de IA | Estado del registro |
 |---|---|---|---|
