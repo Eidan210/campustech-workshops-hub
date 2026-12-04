@@ -28,18 +28,4 @@ loginForm.addEventListener("submit", async (event) => {
         loginError.textContent = error.status ? error.message : "No se pudo conectar con el servidor";
         loginError.classList.remove("hidden");
     }
-<<<<<<< HEAD
-
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify({
-        name: data.name,
-        email: data.email,
-        role: data.role
-    }));
-
-    startSession();
-
 });
-=======
-});
->>>>>>> fix/frontend-endpoints
