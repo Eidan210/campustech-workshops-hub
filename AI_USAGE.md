@@ -11,8 +11,7 @@ Regla del equipo: todo código generado o sugerido por IA se revisa, se prueba y
 | Sergio | `feat/sergio` | HTML/CSS (generación principal), `ui.js`, mentoría | Completo hasta 2026-12-03 |
 | Eidan | `feat/eidan` | Tutoría del backend, borrador y corrección de los módulos JS de talleres e inscripciones | Completo, falta el prompt de la Entrada 2 |
 | Adriana | `feat/adriana` | Tutoría paso a paso del módulo de usuarios y login, revisión de código, Git y pruebas | Completo hasta 2026-12-04 |
-| Santiago | `feat/santiago` | — | Pendiente: lo completa Santiago |
-
+| Santiago | `feat/santiago` | ChatGPT: tutoría de Spring Security, JWT, generación asistida de `api.js`, pruebas automatizadas y documentación | Completo hasta 2026-12-04 |
 ---
 
 ## Sergio
@@ -279,4 +278,79 @@ Al terminar la Fase 7 entrega solo: el árbol final de archivos, el resultado de
 
 ## Santiago
 
-> Pendiente: Santiago completa este apartado con fecha, herramienta, prompt, archivos intervenidos y cómo validó el código.
+## Santiago
+
+### Entrada 1 — Tutoría y desarrollo del backend
+
+- **Fecha:** 2026-11-30 a 2026-12-04
+- **Herramienta / modelo:** ChatGPT (OpenAI).
+- **Para qué:** recibir orientación paso a paso para implementar la seguridad del backend, utilizando como referencia los proyectos trabajados anteriormente en clase. Se solicitaron explicaciones de conceptos como Spring Security, BCrypt, JWT, filtros de autenticación, CORS, CSRF y permisos por roles.
+- **Cómo se trabajó:** ChatGPT indicaba qué archivos crear, qué conceptos consultar. Santiago escribía el código y posteriormente solicitaba una revisión. Cuando existían dificultades específicas, se solicitaba una excepción para recibir fragmentos de código y explicaciones de su funcionamiento.
+- **Archivos intervenidos:**
+  - `SecurityConfig.java`
+  - `CustomUserDetailsService.java`
+  - `JwtService.java`
+  - `JwtAuthenticationFilter.java`
+
+### Entrada 2 — Generación asistida de `api.js`
+
+- **Fecha:** 2026-12-03
+- **Herramienta / modelo:** ChatGPT (OpenAI).
+- **Para qué:** implementar un cliente HTTP centralizado que permitiera la comunicación entre el frontend y el backend utilizando JavaScript puro.
+- **Prompt (resumen):** solicitar orientación y, posteriormente, excepciones para obtener el código de las diferentes partes de la función `apiFetch`, incluyendo el envío de peticiones, el manejo de tokens JWT y el tratamiento de errores HTTP.
+- **Archivos intervenidos:** `frontend/js/api.js`.
+- **Commit asociado:** `71d0d9e`.
+- **Cómo se trabajó:** este fue el archivo principal de implementación con ayuda de ChatGPT, mediante diferentes fragmentos solicitados durante el desarrollo. Santiago incorporó los fragmentos, revisó su funcionamiento y realizó las pruebas correspondientes.
+- **Funcionalidades implementadas:**
+  - Configuración de la URL base del backend.
+  - Envío de peticiones HTTP mediante `fetch`.
+  - Obtención del JWT desde `localStorage`.
+  - Incorporación automática del encabezado Authorization.
+  - Manejo de errores HTTP 401 y 403.
+  - Eliminación de los datos de autenticación ante sesiones inválidas.
+  - Procesamiento de respuestas JSON y respuestas sin contenido.
+
+### Entrada 3 — Pruebas automatizadas del backend
+
+- **Fecha:** 2026-12-03 a 2026-12-04
+- **Herramienta / modelo:** ChatGPT (OpenAI).
+- **Para qué:** aprender a implementar pruebas automatizadas utilizando JUnit, MockMvc y Spring Security Test.
+- **Prompt (resumen):** solicitar una guía paso a paso para configurar un entorno de pruebas independiente, simular peticiones HTTP y comprobar las restricciones de acceso según los roles del sistema.
+- **Archivos intervenidos:**
+  - `backend/src/test/java/com/campustech/hub/security/SecurityRulesTest.java`
+  - `backend/src/test/resources/application-test.properties`
+- **Commits asociados:** `6f665ba`, `c08d34c`.
+- **Cómo se trabajó:** Santiago implementó las pruebas siguiendo las explicaciones de ChatGPT. Se solicitaron fragmentos de código en situaciones específicas, especialmente para corregir las peticiones POST que requerían un cuerpo JSON válido.
+
+### Entrada 4 — Colección de pruebas con Postman
+
+- **Fecha:** 2026-12-03 a 2026-12-04
+- **Herramienta / modelo:** ChatGPT (OpenAI).
+- **Para qué:** configurar una colección de pruebas de integración que permitiera verificar automáticamente el funcionamiento de la autenticación, la gestión de usuarios y las reglas de seguridad de la API.
+- **Prompt (resumen):** solicitar instrucciones para configurar peticiones HTTP, variables de colección, autenticación Bearer Token y scripts de JavaScript en las secciones Before request y After response.
+- **Archivos intervenidos:**
+  - `postman/CampusTech-Hub.postman_collection.json`
+  - `.gitignore`
+- **Commit asociado:** `b72c0ed`.
+- **Cómo se trabajó:** Santiago creó y configuró manualmente las peticiones en Postman. ChatGPT proporcionó explicaciones y scripts para automatizar las comprobaciones, guardar los JWT y validar las respuestas del backend.
+
+### Entrada 5 — Documentación, revisión e integración
+
+- **Fecha:** 2026-12-04
+- **Herramienta / modelo:** ChatGPT (OpenAI).
+- **Para qué:** complementar la documentación del proyecto, revisar la configuración de seguridad y facilitar la ejecución de las pruebas por parte de los demás integrantes.
+- **Prompt (resumen):** solicitar una revisión de la estructura del proyecto, el README, la configuración JWT y la colección Postman, identificando los cambios necesarios sin duplicar la documentación creada por el equipo.
+- **Actividades realizadas:**
+  - Documentación del entorno de pruebas.
+  - Documentación de las variables de entorno.
+  - Instrucciones para ejecutar JUnit y Postman.
+  - Actualización de la estructura del repositorio.
+  - Corrección de la descripción y configuración de JWT_SECRET en Base64.
+  - Orientación para realizar commits, resolver conflictos, revisar Pull Requests y sincronizar ramas.
+### Metodología general de uso de IA
+
+ChatGPT fue la única herramienta de inteligencia artificial utilizada por Santiago durante el desarrollo del proyecto. Su uso estuvo enfocado principalmente en la tutoría, la resolución de dudas, la revisión de código y el aprendizaje de conceptos de programación.
+
+Se estableció desde el inicio que la IA no debía proporcionar código completo automáticamente, sino orientar el desarrollo paso a paso. Se realizaron excepciones cuando existían dificultades específicas, especialmente durante la implementación de `api.js`, algunos fragmentos de Java y los scripts de pruebas de Postman.
+
+La creación de archivos, incorporación del código, configuración del entorno local, ejecución de las pruebas, commits, push y merges fueron realizados manualmente por Santiago. El código sugerido por la IA fue revisado y probado antes de integrarse al repositorio.
