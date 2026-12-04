@@ -146,6 +146,8 @@ Al arrancar, si no existe, el backend crea un administrador con los valores de l
 | Correo | `admin@campustech.com` (o el valor de `ADMIN_EMAIL`) |
 | Contraseña | la que definas en `ADMIN_PASSWORD` |
 
+> **Solo para uso local:** con los ejemplos de arriba, las credenciales de prueba son `admin@campustech.com` / `admin-password-123`. Cámbialas en cualquier entorno que no sea tu equipo.
+
 Entra con esta cuenta y ve a **Gestión de usuarios** para crear los participantes y administradores que necesites.
 
 ## Cómo funciona
@@ -214,6 +216,8 @@ Con el backend corriendo, la documentación interactiva está en **http://localh
 | POST | `/api/auth/login` | Público | 200 | Inicia sesión y devuelve el token JWT |
 | POST | `/api/users` | ADMIN | 201 | Registra un usuario |
 | GET | `/api/users` | ADMIN | 200 | Lista los usuarios |
+| PUT | `/api/users/{id}` | ADMIN | 200 | Edita nombre, correo y rol (la contraseña solo si se envía) |
+| DELETE | `/api/users/{id}` | ADMIN | 204 | Elimina un usuario sin inscripciones; un ADMIN no puede borrarse a sí mismo (409) |
 | POST | `/api/workshops` | ADMIN | 201 | Crea un taller |
 | GET | `/api/workshops?status=&category=` | ADMIN, USER | 200 | Lista talleres con filtros opcionales |
 | GET | `/api/workshops/{id}` | ADMIN, USER | 200 | Detalle de un taller |
@@ -271,7 +275,7 @@ Cada sección del HTML tiene ids en inglés (`#catalog-section`, `#workshop-list
 ## Estructura del repositorio
 
 ```
-campustech-hub/
+campustech-workshops-hub/
 ├── backend/               API REST (Spring Boot, Gradle)
 │   └── src/main/java/com/campustech/hub/
 │       ├── config/  controller/  dto/  exception/
@@ -458,7 +462,7 @@ pruebas de autenticación y autorización.
 | Santiago | `feat/santiago` | JWT, `SecurityConfig`, CORS y colección de Postman |
 | Sergio | `feat/sergio` | Manejo global de errores, Swagger, HTML/CSS, `ui.js` y documentación |
 
-- Nadie trabaja directamente sobre `main`. Cada integrante tiene su rama y la integra a `develop` con un Pull Request que revisa un compañero.
+- Nadie trabaja directamente sobre `main`. Cada integrante tiene su rama y la integra a `develop` con un Pull Request; la revisión por un compañero es la práctica acordada.
 - Los commits son pequeños y siguen la convención `feat:`, `fix:`, `refactor:`, `docs:` y `test:`.
 - Al final, `develop` se integra a `main` con un Pull Request.
 

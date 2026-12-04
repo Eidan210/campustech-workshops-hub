@@ -199,6 +199,14 @@ Al terminar la Fase 7 entrega solo: el árbol final de archivos, el resultado de
 - **Archivos intervenidos:** ninguno directamente. Las explicaciones se aplicaron al código que Sergio escribió y entiende.
 - **Validación:** Sergio explica por sí mismo cada parte que commitea.
 
+### Entrada 4 — Correcciones del checklist (BL-07 y BL-08)
+
+- **Fecha:** 2026-12-04
+- **Herramienta / modelo:** Claude Code (Sonnet 5.5)
+- **Para qué:** revisar el checklist de pendientes y aplicar los puntos de Sergio: handlers 405, 415 y 409 en `GlobalExceptionHandler` con sus pruebas, y ajustes del README.
+- **Archivos intervenidos:** `GlobalExceptionHandler.java`, `GlobalExceptionHandlerTest.java`, `README.md`, `backend/gradlew` (permiso de ejecución)
+- **Validaciones:** **[completar: resultado de `./gradlew test`]**
+
 ---
 
 ## Eidan
