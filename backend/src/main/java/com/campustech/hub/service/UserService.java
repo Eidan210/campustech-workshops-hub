@@ -3,7 +3,9 @@ package com.campustech.hub.service;
 
 import com.campustech.hub.dto.UserRequest;
 import com.campustech.hub.dto.UserResponse;
+import com.campustech.hub.dto.UserUpdateRequest;
 import com.campustech.hub.exception.BusinessRuleException;
+import com.campustech.hub.exception.ResourceNotFoundException;
 import com.campustech.hub.model.User;
 import com.campustech.hub.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -52,6 +54,27 @@ public class UserService {
                 .stream()
                 .map(this::toResponse)
                 .toList();
+    }
+
+    @Transactional
+    public UserResponse update(Long id, UserUpdateRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+
+        String email = normalizeEmail(request.email());
+
+        // The email may stay the same, but it cannot belong to another user
+        if (userRepository.findByEmail(email).filter(other -> !other.getId().equals(id)).isPresent()) {
+            throw new BusinessRuleException("Email is already registered");
+        }
+
+        user.update(request.name().strip(), email, request.role());
+
+        if (request.password() != null && !request.password().isBlank()) {
+            user.changePasswordHash(passwordEncoder.encode(request.password()));
+        }
+
+        return toResponse(user);
     }
 
     private String normalizeEmail(String email) {
