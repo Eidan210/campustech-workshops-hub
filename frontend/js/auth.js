@@ -32,7 +32,6 @@ loginForm.addEventListener("submit", async (event) => {
         role: data.role
     }));
 
-    document.getElementById("login-section").classList.add("hidden");
-    document.getElementById("navbar").classList.remove("hidden");
+    startSession();
 
 });
