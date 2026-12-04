@@ -44,8 +44,28 @@ function renderEnrollments(enrollments) {
     }));
 }
 
+// Modal propio en lugar de confirm(); resuelve true si el usuario acepta
+function confirmCancel() {
+    const modal = document.getElementById("confirm-modal");
+    const accept = document.getElementById("confirm-accept");
+    const cancel = document.getElementById("confirm-cancel");
+    modal.classList.remove("hidden");
+
+    return new Promise(resolve => {
+        const finish = result => {
+            modal.classList.add("hidden");
+            accept.onclick = cancel.onclick = modal.onclick = document.onkeydown = null;
+            resolve(result);
+        };
+        accept.onclick = () => finish(true);
+        cancel.onclick = () => finish(false);
+        modal.onclick = event => { if (event.target === modal) finish(false); };
+        document.onkeydown = event => { if (event.key === "Escape") finish(false); };
+    });
+}
+
 async function cancelEnrollment(workshopId) {
-    if (!confirm("¿Seguro que quieres cancelar esta inscripción?")) return;
+    if (!await confirmCancel()) return;
 
     try {
         await apiFetch(`/api/workshops/${workshopId}/enroll`, { method: "DELETE" });

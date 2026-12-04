@@ -173,6 +173,17 @@
 
       <!-- Lista de inscripciones (la dibuja el JS) -->
       <div id="enrollment-list" class="card-grid"></div>
+
+      <!-- Confirmación para cancelar una inscripción -->
+      <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-message">
+        <div class="modal">
+          <h2 id="confirm-message">¿Seguro que quieres cancelar esta inscripción?</h2>
+          <div class="form-actions">
+            <button id="confirm-cancel" class="btn btn-secondary" type="button">Volver</button>
+            <button id="confirm-accept" class="btn btn-danger" type="button">Sí, cancelar</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== GESTIÓN DE TALLERES ===== -->
