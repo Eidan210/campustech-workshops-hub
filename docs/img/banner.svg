@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="t d">
+  <title id="t">CampusTech Hub</title>
+  <desc id="d">Plataforma de talleres y mentorías técnicas para tu campus</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="280" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="20" fill="url(#grid)"/>
+
+  <!-- Circuitos decorativos -->
+  <g fill="none" stroke="#ccfbf1" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round">
+    <path d="M820 60 H900 V110 H980"/>
+    <path d="M860 220 H940 V170 H1040 V130"/>
+    <path d="M1000 50 H1080 V90"/>
+  </g>
+  <g fill="#ccfbf1" fill-opacity="0.5">
+    <circle cx="980" cy="110" r="6"/>
+    <circle cx="1040" cy="130" r="6"/>
+    <circle cx="1080" cy="90" r="6"/>
+    <circle cx="820" cy="60" r="6"/>
+  </g>
+
+  <!-- Logo -->
+  <g transform="translate(70 70)">
+    <rect width="96" height="96" rx="22" fill="#ffffff"/>
+    <path d="M48 21 L81 36 L48 51 L15 36 Z" fill="#0f766e"/>
+    <path d="M30 43 V57 C30 63 39 67.500 48 67.500 C57 67.500 66 63 66 57 V43 L48 52.500 Z" fill="#14b8a6"/>
+    <path d="M75 39 V60" stroke="#14b8a6" stroke-width="3.750" stroke-linecap="round"/>
+    <circle cx="75" cy="64.500" r="4.500" fill="#14b8a6"/>
+  </g>
+
+  <!-- Texto -->
+  <text x="200" y="125" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="58" font-weight="700" fill="#ffffff">CampusTech Hub</text>
+  <text x="202" y="165" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#ccfbf1">Talleres y mentorías técnicas para tu campus</text>
+
+  <!-- Etiquetas de tecnología -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#115e59">
+    <rect x="70" y="205" width="92" height="32" rx="16" fill="#ccfbf1"/><text x="116" y="226" text-anchor="middle">Java 21</text>
+    <rect x="172" y="205" width="130" height="32" rx="16" fill="#ccfbf1"/><text x="237" y="226" text-anchor="middle">Spring Boot</text>
+    <rect x="312" y="205" width="116" height="32" rx="16" fill="#ccfbf1"/><text x="370" y="226" text-anchor="middle">JWT + RBAC</text>
+    <rect x="438" y="205" width="116" height="32" rx="16" fill="#ccfbf1"/><text x="496" y="226" text-anchor="middle">PostgreSQL</text>
+    <rect x="564" y="205" width="116" height="32" rx="16" fill="#ccfbf1"/><text x="622" y="226" text-anchor="middle">Swagger UI</text>
+    <rect x="690" y="205" width="116" height="32" rx="16" fill="#ccfbf1"/><text x="748" y="226" text-anchor="middle">Vanilla JS</text>
+  </g>
+</svg>
