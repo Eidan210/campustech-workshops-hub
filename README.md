@@ -91,7 +91,7 @@ Las credenciales nunca van en el repositorio. Define estas variables antes de ej
 | `DB_URL` | No | `jdbc:postgresql://localhost:5432/campustech_hub` | URL de conexión |
 | `DB_USER` | No | `admin` | Usuario de la base de datos |
 | `DB_PASSWORD` | **Sí** | — | Contraseña de la base de datos |
-| `JWT_SECRET` | **Sí** | — | Clave para firmar los tokens (usa 32 caracteres o más) |
+| `JWT_SECRET` | **Sí** | — | Clave secreta JWT codificada en Base64, generada a partir de al menos 32 bytes aleatorios. |
 | `JWT_EXPIRATION_MS` | **Sí** | — | Duración del token en milisegundos (por ejemplo `3600000` = 1 hora) |
 | `ADMIN_PASSWORD` | **Sí** | — | Contraseña del ADMIN inicial (mínimo 12 caracteres) |
 | `ADMIN_EMAIL` | No | `admin@campustech.com` | Correo del ADMIN inicial |
@@ -224,8 +224,7 @@ Con el backend corriendo, la documentación interactiva está en **http://localh
 | GET | `/api/enrollments/my` | USER | 200 | Mis inscripciones |
 | GET | `/api/workshops/{id}/enrollments` | ADMIN | 200 | Asistentes de un taller |
 
-También hay una colección de Postman con el flujo completo en `docs/` (ver [Estructura del repositorio](#estructura-del-repositorio)).
-
+También hay una [colección de Postman](postman/CampusTech-Hub.postman_collection.json) con pruebas automatizadas de autenticación, gestión de usuarios y permisos por roles.
 ## Manejo de errores
 
 Todos los errores, incluidos los 401 y 403 del filtro de seguridad, usan el mismo formato:
@@ -281,20 +280,164 @@ campustech-hub/
 │   ├── index.html  styles.css
 │   ├── css/  assets/  js/
 ├── database/              schema.sql y diagrama entidad-relación
-├── docs/                  Colección de Postman e imágenes de este README (docs/img)
+├── docs/                  Imágenes y diagramas del README
+├── postman/               Colección de pruebas automatizadas
 ├── AI_USAGE.md            Registro del uso de inteligencia artificial
 └── README.md
 ```
 
 ## Pruebas
 
+El proyecto cuenta con pruebas automatizadas de backend
+mediante JUnit y MockMvc, además de una colección de Postman
+para verificar la autenticación, la gestión de usuarios y
+las reglas de seguridad de la API REST.
+
+### Pruebas automatizadas del backend
+
+#### Configuración de la base de datos de pruebas
+
+Crear una base de datos independiente en PostgreSQL:
+
+```sql
+CREATE DATABASE campustech_hub_test;
+```
+
+Las pruebas de seguridad utilizan el perfil `test`,
+configurado en:
+
+`backend/src/test/resources/application-test.properties`
+
+Este perfil utiliza el puerto 5432 y la base de datos
+`campustech_hub_test`.
+
+> **Importante:** El perfil de pruebas utiliza
+> `spring.jpa.hibernate.ddl-auto=create-drop`.
+> Nunca debe apuntar a la base de datos principal,
+> ya que las tablas de pruebas se crean y eliminan
+> automáticamente.
+
+#### Variables de entorno para las pruebas
+
+| Variable | Descripción |
+|---|---|
+| `DB_USER` | Usuario de PostgreSQL. Por defecto, admin. |
+| `DB_PASSWORD` | Contraseña del usuario de PostgreSQL. |
+| `TEST_JWT_SECRET` | Clave JWT de pruebas en Base64, con al menos 32 bytes antes de codificar. |
+| `TEST_ADMIN_PASSWORD` | Contraseña del administrador de pruebas. |
+
+Las variables deben configurarse localmente y no deben
+subirse al repositorio.
+
+#### Ejecutar las pruebas
+
+Desde Windows:
+
+```powershell
+cd backend
+.\gradlew.bat test
+```
+
+Desde Linux o macOS:
+
 ```bash
 cd backend
 ./gradlew test
 ```
 
-Cubren las reglas de cupos y estados, el servicio de usuarios, las reglas de permisos y el formato de los errores.
+Para ejecutar únicamente las pruebas de seguridad en Windows:
 
+```powershell
+.\gradlew.bat test --tests "com.campustech.hub.security.SecurityRulesTest"
+```
+
+También pueden ejecutarse directamente desde IntelliJ IDEA,
+configurando las variables de entorno en la configuración
+de ejecución de `SecurityRulesTest`.
+
+#### Pruebas de seguridad
+
+| Prueba | Resultado esperado |
+|---|---|
+| Acceso sin autenticación | 401 Unauthorized |
+| USER intentando crear un taller | 403 Forbidden |
+| ADMIN intentando inscribirse en un taller | 403 Forbidden |
+
+Las demás pruebas del backend cubren las reglas de cupos
+y estados, el servicio de usuarios y el formato de los errores.
+
+### Pruebas de integración con Postman
+
+La colección está disponible en:
+
+[CampusTech-Hub.postman_collection.json](postman/CampusTech-Hub.postman_collection.json)
+
+#### Configuración
+
+1. Importar la colección JSON en Postman.
+2. Ejecutar `CampusTechHubApplication`.
+3. Verificar que el backend esté disponible en
+   `http://localhost:8080`.
+4. Verificar que existan las cuentas de prueba ADMIN y USER.
+5. Configurar las variables locales de la colección.
+
+| Variable | Valor o descripción |
+|---|---|
+| `baseUrl` | http://localhost:8080 |
+| `adminPassword` | Contraseña del administrador local. |
+| `userPassword` | Contraseña del usuario local. |
+| `adminToken` | Generado automáticamente durante el login. |
+| `userToken` | Generado automáticamente durante el login. |
+
+Las peticiones utilizan por defecto los correos
+`admin@campustech.com` y `user@gmail.com`.
+Si las cuentas locales utilizan otros correos,
+se deben actualizar los respectivos Body de login.
+
+Los tokens JWT y las contraseñas no se incluyen en
+la colección exportada como credenciales de acceso.
+
+#### Peticiones incluidas
+
+| Carpeta | Petición | HTTP esperado | Pruebas |
+|---|---|---|---:|
+| Authentication | Login ADMIN | 200 | 3 |
+| Authentication | Login USER | 200 | 3 |
+| Authentication | Invalid credentials | 401 | 3 |
+| Users | List users | 200 | 4 |
+| Users | Create User | 201 | 5 |
+| Security Rules | Without authentication | 401 | 3 |
+| Security Rules | Invalid JWT | 401 | 3 |
+| Security Rules | USER listing users | 403 | 3 |
+| Security Rules | USER creating workshop | 403 | 3 |
+| Security Rules | ADMIN enrolling | 403 | 3 |
+| **Total** | **10 peticiones** | | **33** |
+
+#### Ejecutar la colección completa
+
+1. Seleccionar la colección `CampusTech Hub API`.
+2. Abrir Collection Runner mediante la opción Run.
+3. Seleccionar las 10 peticiones.
+4. Elegir ejecución Functional y Local.
+5. Configurar una iteración.
+6. Mantener los logins al inicio de la ejecución.
+7. Ejecutar la colección mediante Start run.
+
+La petición Create User genera un nuevo usuario de prueba,
+por lo que se recomienda utilizar una base de datos local
+de desarrollo con datos ficticios.
+
+Los códigos 401 y 403 son resultados esperados en las
+pruebas de autenticación y autorización.
+
+### Resultados verificados
+
+| Herramienta | Resultado |
+|---|---|
+| JUnit - SecurityRulesTest | 3/3 pruebas superadas |
+| Postman Collection Runner | 33/33 comprobaciones superadas |
+| Peticiones Postman | 10/10 ejecutadas correctamente |
+| Fallos en Postman | 0 |
 ## Problemas frecuentes
 
 | Síntoma | Causa probable | Solución |
