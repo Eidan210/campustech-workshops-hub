@@ -79,17 +79,4 @@ public class EnrollmentController {
 
     //-------------------------------------------------------------------------------------------------------------------
 
-    @Operation(summary = "Change Attendance status", description = "Applies a valid transition: Only works if the Course is IN_COURSE or FINISHED. ADMIN only.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Status updated"),
-            @ApiResponse(responseCode = "401", description = "Missing or invalid token"),
-            @ApiResponse(responseCode = "403", description = "Only an ADMIN can change the status"),
-            @ApiResponse(responseCode = "404", description = "Workshop not found"),
-            @ApiResponse(responseCode = "409", description = "Status transition not allowed")
-    })
-    @PatchMapping("/{workshopId}/enrollments/{userId}/attendance")
-    @PreAuthorize("hasRole('ADMIN')")
-    public WorkshopResponse updateAttendance(@PathVariable Long id, @Valid @RequestBody WorkshopRequest request, @Valid @RequestBody AttendanceRequest attendanceRequest ){
-
-    }
 }

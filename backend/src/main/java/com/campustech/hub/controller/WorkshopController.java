@@ -1,5 +1,6 @@
 package com.campustech.hub.controller;
 
+import com.campustech.hub.dto.AttendanceRequest;
 import com.campustech.hub.dto.WorkshopRequest;
 import com.campustech.hub.dto.WorkshopResponse;
 import com.campustech.hub.dto.WorkshopStatusRequest;
@@ -88,5 +89,19 @@ public class WorkshopController {
     @PreAuthorize("hasRole('ADMIN')")
     public WorkshopResponse changeStatus(@PathVariable Long id, @Valid @RequestBody WorkshopStatusRequest request){
         return workshopService.changeStatus(id,request.status());
+    }
+
+    @Operation(summary = "Change Attendance status", description = "Applies a valid transition: Only works if the Course is IN_COURSE or FINISHED. ADMIN only.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Status updated"),
+            @ApiResponse(responseCode = "401", description = "Missing or invalid token"),
+            @ApiResponse(responseCode = "403", description = "Only an ADMIN can change the status"),
+            @ApiResponse(responseCode = "404", description = "Workshop not found"),
+            @ApiResponse(responseCode = "409", description = "Status transition not allowed")
+    })
+    @PatchMapping("/{workshopId}/enrollments/{userId}/attendance")
+    @PreAuthorize("hasRole('ADMIN')")
+    public WorkshopResponse updateAttendance(@PathVariable Long id, @Valid @RequestBody WorkshopRequest request, @Valid @RequestBody AttendanceRequest attendanceRequest ){
+     return WorkshopService.updateAttendance;
     }
 }

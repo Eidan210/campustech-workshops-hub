@@ -1,10 +1,15 @@
 package com.campustech.hub.service;
 
+import com.campustech.hub.dto.EnrollmentResponse;
 import com.campustech.hub.dto.WorkshopRequest;
 import com.campustech.hub.dto.WorkshopResponse;
+import com.campustech.hub.exception.BusinessRuleException;
 import com.campustech.hub.exception.ResourceNotFoundException;
+import com.campustech.hub.model.Enrollment;
+import com.campustech.hub.model.EnrollmentStatus;
 import com.campustech.hub.model.Workshop;
 import com.campustech.hub.model.WorkshopStatus;
+import com.campustech.hub.repository.EnrollmentRepository;
 import com.campustech.hub.repository.WorkshopRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,6 +23,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class WorkshopService {
     private final WorkshopRepository workshopRepository;
+    private final EnrollmentRepository enrollmentRepository;
 
     @Transactional
     public WorkshopResponse create(WorkshopRequest request){
@@ -75,5 +81,24 @@ public class WorkshopService {
         Workshop workshop = findForUpdateOrThrow(id);
         workshop.changeStatus(status);
         return WorkshopResponse.from(workshop);
+    }
+
+    //EXAMEN
+
+    @Transactional
+    public EnrollmentResponse updateAttendance(Long id, Long workshopId){
+        Workshop workshop = enrollmentRepository.findByUserIdAndWorkshopId(id, workshopId).orElseThrow(()-> new ResourceNotFoundException("User not found"));
+
+        if (workshop.getStatus() == WorkshopStatus.SCHEDULED) {
+            throw new BusinessRuleException(
+                    "No se pueden agregar recursos a un taller programado"
+            );
+        }
+        if (workshop.getStatus()  == WorkshopStatus.CANCELLED) {
+            throw new BusinessRuleException(
+                    "No se pueden agregar recursos a un taller cancelado"
+            );
+        }
+
     }
 }

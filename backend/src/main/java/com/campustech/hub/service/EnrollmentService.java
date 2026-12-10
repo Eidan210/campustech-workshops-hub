@@ -12,6 +12,7 @@ import com.campustech.hub.model.*;
 import com.campustech.hub.repository.EnrollmentRepository;
 import com.campustech.hub.repository.UserRepository;
 import com.campustech.hub.repository.WorkshopRepository;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -98,9 +99,5 @@ public class EnrollmentService {
                 .toList();
     }
 
-    @Transactional
-    public EnrollmentResponse updateAttendance(Long id, Long workshop){
-         attended =enrollmentRepository.findByUserIdAndWorkshopId(id, workshop)
 
-    }
 }
