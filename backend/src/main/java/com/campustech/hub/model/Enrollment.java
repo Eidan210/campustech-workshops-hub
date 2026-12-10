@@ -41,11 +41,15 @@ public class Enrollment {
     @Column
     private LocalDateTime cancelledAt;
 
-    public Enrollment(User user, Workshop workshop, LocalDateTime enrolledAt) {
+    @Column
+    private Boolean attended = Boolean.FALSE;
+
+    public Enrollment(User user, Workshop workshop, LocalDateTime enrolledAt, Boolean attended) {
         this.user = user;
         this.workshop = workshop;
         this.enrolledAt = enrolledAt;
         this.status = EnrollmentStatus.ACTIVE;
+        this.attended = attended;
     }
 
     public void cancel(LocalDateTime now){
