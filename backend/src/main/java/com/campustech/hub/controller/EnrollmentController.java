@@ -1,12 +1,12 @@
 package com.campustech.hub.controller;
 
-import com.campustech.hub.dto.AttendeeResponse;
-import com.campustech.hub.dto.EnrollmentResponse;
+import com.campustech.hub.dto.*;
 import com.campustech.hub.service.EnrollmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -75,5 +75,21 @@ public class EnrollmentController {
     @PreAuthorize("hasRole('ADMIN')")
     public List<AttendeeResponse> attendees(@PathVariable Long workshopId){
         return enrollmentService.attendees(workshopId);
+    }
+
+    //-------------------------------------------------------------------------------------------------------------------
+
+    @Operation(summary = "Change Attendance status", description = "Applies a valid transition: Only works if the Course is IN_COURSE or FINISHED. ADMIN only.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Status updated"),
+            @ApiResponse(responseCode = "401", description = "Missing or invalid token"),
+            @ApiResponse(responseCode = "403", description = "Only an ADMIN can change the status"),
+            @ApiResponse(responseCode = "404", description = "Workshop not found"),
+            @ApiResponse(responseCode = "409", description = "Status transition not allowed")
+    })
+    @PatchMapping("/{workshopId}/enrollments/{userId}/attendance")
+    @PreAuthorize("hasRole('ADMIN')")
+    public WorkshopResponse updateAttendance(@PathVariable Long id, @Valid @RequestBody WorkshopRequest request, @Valid @RequestBody AttendanceRequest attendanceRequest ){
+
     }
 }

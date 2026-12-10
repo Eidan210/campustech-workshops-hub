@@ -1,8 +1,10 @@
 package com.campustech.hub.service;
 
 
+import com.campustech.hub.dto.AttendanceRequest;
 import com.campustech.hub.dto.AttendeeResponse;
 import com.campustech.hub.dto.EnrollmentResponse;
+import com.campustech.hub.dto.WorkshopResponse;
 import com.campustech.hub.exception.BusinessRuleException;
 import com.campustech.hub.exception.DuplicateEnrollmentException;
 import com.campustech.hub.exception.ResourceNotFoundException;
@@ -94,5 +96,11 @@ public class EnrollmentService {
         return attendees.stream()
                 .map(AttendeeResponse::from)
                 .toList();
+    }
+
+    @Transactional
+    public EnrollmentResponse updateAttendance(Long id, Long workshop){
+         attended =enrollmentRepository.findByUserIdAndWorkshopId(id, workshop)
+
     }
 }
