@@ -1,8 +1,8 @@
 package com.campustech.hub.controller;
 
-import com.campustech.hub.dto.ReviewRequest;
-import com.campustech.hub.dto.ReviewResponse;
-import com.campustech.hub.service.WorkshopReviewService;
+import com.campustech.hub.dto.RatingRequest;
+import com.campustech.hub.dto.RatingResponse;
+import com.campustech.hub.service.WorkshopRatingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -18,12 +18,12 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/workshops/{workshopId}/reviews")
-@Tag(name = "Reviews", description = "Workshop reviews")
+@RequestMapping("/api/workshops/{workshopId}/ratings")
+@Tag(name = "Reviews", description = "Workshop ratings")
 @RequiredArgsConstructor
 public class WorkshopReviewController {
 
-    private final WorkshopReviewService workshopReviewService;
+    private final WorkshopRatingService workshopRatingService;
 
     @Operation(summary = "Review a workshop", description = "The authenticated student reviews a finished workshop they were enrolled in. One review per student. USER only.")
     @ApiResponses({
@@ -36,10 +36,10 @@ public class WorkshopReviewController {
     })
     @PostMapping
     @PreAuthorize("hasRole('USER')")
-    public ResponseEntity<ReviewResponse> addReview(@PathVariable Long workshopId,
-                                                    @Valid @RequestBody ReviewRequest request,
+    public ResponseEntity<RatingResponse> addReview(@PathVariable Long workshopId,
+                                                    @Valid @RequestBody RatingRequest request,
                                                     Authentication authentication) {
-        ReviewResponse response = workshopReviewService.addReview(workshopId, authentication.getName(), request);
+        RatingResponse response = workshopRatingService.addReview(workshopId, authentication.getName(), request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
@@ -50,7 +50,7 @@ public class WorkshopReviewController {
             @ApiResponse(responseCode = "404", description = "Workshop not found")
     })
     @GetMapping
-    public ResponseEntity<List<ReviewResponse>> getReviews(@PathVariable Long workshopId) {
-        return ResponseEntity.ok(workshopReviewService.getReviewsByWorkshop(workshopId));
+    public ResponseEntity<List<RatingResponse>> getReviews(@PathVariable Long workshopId) {
+        return ResponseEntity.ok(workshopRatingService.getReviewsByWorkshop(workshopId));
     }
 }
