@@ -150,6 +150,16 @@ Al arrancar, si no existe, el backend crea un administrador con los valores de l
 
 Entra con esta cuenta y ve a **Gestión de usuarios** para crear los participantes y administradores que necesites.
 
+## 3 COMMITS para el examen 
+
+<p align="center">
+  <img src="docs/img/Commits.png" alt="Flujo de autenticación: login, token JWT, filtro de seguridad y comprobación de rol" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/img/Commits-examen.png" alt="Flujo de autenticación: login, token JWT, filtro de seguridad y comprobación de rol" width="100%">
+</p>
+
 ## Cómo funciona
 
 ### Autenticación con JWT
