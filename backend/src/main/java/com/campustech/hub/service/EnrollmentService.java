@@ -28,8 +28,10 @@ public class EnrollmentService {
     private final Clock clock;
     private final WorkshopRepository workshopRepository;
 
-    @Transactional
+
+
     public EnrollmentResponse enroll(Long workshopId, String email){
+
         User user = userRepository.findByEmail(email)
                 .orElseThrow(()-> new ResourceNotFoundException("User not found with email "+email));
         Workshop workshop = workshopRepository.findByIdForUpdate(workshopId)

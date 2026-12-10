@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
@@ -17,7 +16,7 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     boolean existsByUserIdAndWorkshopId(Long userId, Long workshopId);
 
-    Optional<Enrollment> findByUserIdAndWorkshopId(Long userId, Long workshopId);
+    boolean findByUserIdAndWorkshopId(Long userId, Long workshopId);
 
     @Query("Select e FROM Enrollment e JOIN FETCH e.workshop WHERE e.user.id = :userId ORDER BY e.enrolledAt DESC")
     List<Enrollment> findHistoryByUserId(@Param("userId")Long userId);
