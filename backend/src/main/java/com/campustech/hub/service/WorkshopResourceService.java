@@ -38,9 +38,22 @@ public class WorkshopResourceService {
 
         // EXAMEN: modificar esta condición según la regla
         // de negocio solicitada. BusinessRuleException genera un 409.
-        if (workshop.getStatus() == WorkshopStatus.CANCELLED) {
+        if (workshop.getStatus() == WorkshopStatus.SCHEDULED) {
             throw new BusinessRuleException(
                     "No se pueden agregar recursos a un taller cancelado"
+            );
+        }
+
+        //ADICIONALES HECHAS POR MI MISMO
+        // No pueden existir dos recursos con el mismo título dentro del mismo taller.
+        if (workshopResourceRepository.existsByWorkshopIdAndTitle(workshopId, request.title())) {
+            throw new BusinessRuleException("El recurso y existe.....");
+        }
+
+        //- Cada taller puede tener máximo cinco recursos.
+        if (workshopResourceRepository.countByWorkshopId(workshopId)  >= 5) {
+            throw new BusinessRuleException(
+                    "El taller alcanzó el máximo de recursos"
             );
         }
 
