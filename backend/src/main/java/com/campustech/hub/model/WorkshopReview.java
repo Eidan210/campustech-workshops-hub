@@ -29,4 +29,10 @@ public class WorkshopReview {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    public WorkshopReview(Integer rating, String comment, Workshop workshop, User user) {
+        this.rating = rating;
+        this.comment = comment;
+        this.workshop = workshop;
+        this.user = user;
+    }
 }
