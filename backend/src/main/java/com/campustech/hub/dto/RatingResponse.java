@@ -1,6 +1,6 @@
 package com.campustech.hub.dto;
 
-public record ReviewResponse(
+public record RatingResponse(
     Long id,
     Integer rating,
     String comment,
